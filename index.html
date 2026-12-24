@@ -96,6 +96,7 @@ table.roster th,table.roster td{white-space:nowrap!important}table.roster td.now
 .track{position:relative;border-radius:12px;background:var(--soft);overflow:hidden;margin:4px 0 8px}.track .road{position:absolute;left:0;right:0;background:light-dark(#dcdcd8,#2b2b2b)}.track .mk{position:absolute;top:0;bottom:0;border-left:1px dashed var(--grey)}.track .mk span{position:absolute;top:6px;left:4px;font-size:13px;color:var(--sub);white-space:nowrap}.track .mk.big{border-left:2px solid var(--acc)}.track .mk.big span{color:var(--acc);font-weight:700}
 .box{position:absolute;left:0;top:0;cursor:grab;touch-action:none;user-select:none;width:64px;height:24px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1.15;transition:transform 1s linear;will-change:transform;white-space:nowrap}.box.two{height:34px}.mg{position:absolute;width:0;border-left:1px dashed var(--sub);opacity:.45;pointer-events:none}.box small{font-size:12px;font-weight:500;opacity:.8}.box.lead{box-shadow:0 0 0 3px #F5C400}.box.seedl{box-shadow:0 0 0 3px #00C8FF}.tc{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(127,127,127,.5)}.colgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px}.colgrid label{display:flex;align-items:center;gap:8px}.colgrid input[type=color]{width:44px;height:36px;padding:0;border:1px solid var(--grey);border-radius:6px;background:none}.box.op{border-style:dashed}.box.pick{outline:3px solid var(--acc);outline-offset:2px;z-index:2}.card.pick .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.card.pick .ph b{font-size:20px}.card.pick .ph .btn{margin-left:auto}.card.pick .pr{margin:10px 0}.card.pick .pn{font-size:22px;font-weight:700}.plegs{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 12px}.plegs li{padding:4px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plegs li.now{background:var(--accsoft);font-weight:700}.plegs .lg{display:inline-block;width:2.6em;color:var(--sub)}.box.grab{cursor:grabbing;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){.box{transition:none}}
+table.lus{font-size:15px}table.lus th,table.lus td{padding:4px 7px;white-space:nowrap}table.lus thead th{position:sticky;top:0;background:var(--bg)}table.lus tbody th{position:sticky;left:0;background:var(--bg);z-index:1;font-size:15px;font-weight:700;color:inherit}table.lus td.chg{box-shadow:inset 0 0 0 2px #F5A623;font-weight:700}table.lus td.res{color:var(--sub);font-size:14px;border-left:2px solid var(--line)}table.lus tbody tr:nth-child(even) td,table.lus tbody tr:nth-child(even) th{background:var(--soft)}
 .lu td,.lu th{padding:4px}.lu select{font-size:15px;min-height:40px;width:8.5em}.lu td.chg{background:var(--accsoft)}.lu .name{white-space:nowrap;min-width:6em}.scroll .name{position:sticky;left:0;background:var(--bg);z-index:1}
 textarea{width:100%;min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.stack tr.seed{border-bottom:2px solid var(--acc)}.stack tr.seed td{border:0}#chart{height:400px}}
@@ -552,7 +553,18 @@ function parseLineup(text){const out={},found={};let team=null,ptr=1,skip=false,
   for(const x of h){let leg=null;for(const m of marks)if(m.i<x.k)leg=m.n;if(leg==null)leg=ptr;put(team,leg,x.j);ptr=Math.max(ptr,leg+1)}
  }
  return{out,found}}
+function vLineupSimple(){
+ const head=LEGS.map(L=>`<th>${L.n}区</th>`).join('');
+ const rows=TEAMS.map(t=>{const o=S.order[t.no]||[];const used=new Set(o.filter(i=>i>=0));
+  const cells=LEGS.map(L=>{const i=o[L.n-1]??-1;const r=i>=0?t.runners[i]:null;const ch=r&&isChanged(t.no,L.n);
+   return `<td${ch?' class="chg"':''}>${r?`<span title="${esc(runnerName(r))}（${r.g}年）${ch?'・当日変更':''}">${esc(surname(r))}</span>${ch?'<span class="sr">（当日変更）</span>':''}`:'<span class="runner">—</span>'}</td>`}).join('');
+  const res=used.size?t.runners.filter((r,j)=>!used.has(j)):[];
+  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(r=>`<span title="${esc(runnerName(r))}（${r.g}年）">${esc(surname(r))}</span>`).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}</td></tr>`}).join('');
+ return `<div class="scroll"><table class="lus"><thead><tr><th>大学</th>${head}<th>補欠</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="muted">名字にカーソルを合わせるとフルネームと学年が出ます。オレンジの枠＝当日変更。補欠は、エントリーのうち1〜${LEGS.length}区に入っていない選手です。</p>`}
 function vLineup(){const o0=S.order0||null;
+ const sw=`<div class="bar"><span class="muted">表示</span><button class="chip" data-act="lu-view" data-m="full" aria-pressed="${!ui.luSimple}">登録（くわしく）</button><button class="chip" data-act="lu-view" data-m="simple" aria-pressed="${!!ui.luSimple}">一覧（名字だけ）</button></div>`;
+ if(ui.luSimple)return `<h2>オーダー登録</h2>${sw}${vLineupSimple()}`;
  const head=LEGS.map(L=>`<th>${L.n}区</th>`).join('');
  const rows=TEAMS.map(t=>{const o=S.order[t.no]||[];const dup={};o.forEach(i=>{if(i>=0)dup[i]=(dup[i]||0)+1});
   const cells=LEGS.map(L=>{const i=o[L.n-1]??-1;const was=o0&&o0[t.no]?o0[t.no][L.n-1]??-1:null;const chg=was!=null&&was>=0&&was!==i;
@@ -560,7 +572,7 @@ function vLineup(){const o0=S.order0||null;
    return `<td${chg?' class="chg"':''}><select id="lu-${t.no}-${L.n}" data-act="ord" data-t="${t.no}" data-l="${L.n}" aria-label="${esc(t.s)} ${L.n}区">${opts}</select>${chg?`<div class="runner">変更（元 ${esc(runnerName(t.runners[was]))}）</div>`:''}${i>=0&&dup[i]>1?'<div class="dn">重複</div>':''}</td>`}).join('');
   const n=o.filter(i=>i>=0).length;return `<tr><td class="name"><b>${esc(t.s)}</b><div class="runner">${n}/${LEGS.length}</div></td>${cells}</tr>`}).join('');
  const nAll=TEAMS.reduce((a,t)=>a+(S.order[t.no]||[]).filter(i=>i>=0).length,0);
- return `<h2>オーダー登録</h2>
+ return `<h2>オーダー登録</h2>${sw}
  <div class="card"><h3 style="margin-top:0">区間エントリーを貼り付けて読み込む</h3>
  <p class="muted">発表された区間エントリーの文章をそのまま貼ってください。行の頭にある大学名と「1区」などの文字、選手の名前を見て当てはめます。区の文字がなければ、名前が出てきた順に1区から入れます。「補欠」より後ろの名前は入れません。</p>
  <textarea id="lu-paste" placeholder="例&#10;青山学院大学　1区 駅伝太郎　2区 中継次郎 …&#10;國學院大學&#10;1区 襷一郎&#10;2区 …"></textarea>
@@ -814,6 +826,7 @@ document.addEventListener('click',e=>{const pt=e.target.closest('[data-pid]');if
  else if(a==='pick-x'){pickT=null;drawTrack()}
  else if(a==='lf-clear')commit(S=>{delete S.liveFix})
  else if(a==='trk'){ui.trackAll=b.dataset.m==='all';render()}
+ else if(a==='lu-view'){ui.luSimple=b.dataset.m==='simple';render()}
  else if(a==='hl'){const k=ui.hl.indexOf(t);if(k>=0)ui.hl.splice(k,1);else if(ui.hl.length<4)ui.hl.push(t);render()}
  else if(a==='slot'){ui.slot=b.dataset.s;S=loadLocal(ui.slot);undo.length=0;subscribe();render()}
  else if(a==='gen-fresh'){const n=practice(0);n.passes={};n.kuriFix={};n.set.start1=fmt(nowSec());n.updated=Date.now();commit(S=>{for(const k of Object.keys(S))delete S[k];Object.assign(S,n)});ui.hl=[];ui.pid=points(S)[0].id;saveUi();location.hash='#input'}
