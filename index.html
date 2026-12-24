@@ -461,7 +461,7 @@ function trackModel(){const cr=CR,P=cr.P,now=nowSec();const day=raceDay(cr);cons
   else if(s0!=null&&now>s0)pos=Math.min(5.6*(now-s0)/1000,capAfter(-1));
   else if(day===2&&s0!=null)pos=-5.6*(s0-now)/1000;// 復路のスタート前は、スタートまでの時間の分だけスタート線の後ろに並べる
   if(!last&&day===2)rank=ouroRk[t.no]??null;
-  const cl=last?(last.p.kind==='goal'?null:last.p.kind==='relay'?last.p.leg+1:last.p.leg):(day===1?1:D2);const leg=cl==null?null:Math.max(cl,legAt(Math.max(0,pos))||cl);const wait=!last&&s0!=null&&now<s0;return{t,pos:wait&&day===2?pos:Math.max(0,pos),rank,fin,last,leg,v:vv,start:s0,mass:day===2&&s0===m2,wait}});
+  const cl=last?(last.p.kind==='goal'?null:last.p.kind==='relay'?last.p.leg+1:last.p.leg):(day===1?1:D2);const leg=cl==null?null:Math.max(cl,legAt(Math.max(0,pos))||cl);const wait=!last&&s0!=null&&now<s0;const cap=last?(last.p.kind==='goal'?total:capAfter(DP.indexOf(last.p))):capAfter(-1);return{t,cap,pos:wait&&day===2?pos:Math.max(0,pos),rank,fin,last,leg,v:vv,start:s0,mass:day===2&&s0===m2,wait}});
  return{teams,total,DP,km,day}}
 const laneMem={};let pickT=null;
 function drawPick(m){const el=$('#trackpick');if(!el)return;const x=pickT!=null&&m.teams.find(y=>y.t.no===pickT);if(!x){el.hidden=true;el.innerHTML='';return}el.hidden=false;
@@ -473,8 +473,8 @@ function drawPick(m){const el=$('#trackpick');if(!el)return;const x=pickT!=null&
  <ol class="plegs">${legs}</ol>`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}
 // 手で並べ替えた順番・置いた位置を反映した推定位置
 function livePos(){const m=trackModel();
- const fx=liveFixOrder();if(fx){const sp=m.teams.map(x=>x.pos).sort((a,b)=>b-a);const by={};m.teams.forEach(x=>by[x.t.no]=x);const ord=fx.map(n=>by[n]).filter(Boolean);m.teams.forEach(x=>{if(!fx.includes(x.t.no))ord.push(x)});ord.forEach((x,i)=>{x.pos=sp[i];x.ord=i})}
- const fp=fx&&S.liveFix.pos;if(fp){const n=nowSec();m.teams.forEach(x=>{const o=fp[x.t.no];if(o&&!x.fin)x.pos=Math.max(m.day===2?-1e9:0,Math.min(m.total,o.k+x.v*Math.max(0,n-o.at)/1000))})}
+ const fx=liveFixOrder();if(fx){const sp=m.teams.map(x=>x.pos).sort((a,b)=>b-a);const by={};m.teams.forEach(x=>by[x.t.no]=x);const ord=fx.map(n=>by[n]).filter(Boolean);m.teams.forEach(x=>{if(!fx.includes(x.t.no))ord.push(x)});ord.forEach((x,i)=>{x.pos=x.cap!=null?Math.min(sp[i],x.cap):sp[i];x.ord=i})}
+ const fp=fx&&S.liveFix.pos;if(fp){const n=nowSec();m.teams.forEach(x=>{const o=fp[x.t.no];if(o&&!x.fin)x.pos=Math.max(m.day===2?-1e9:0,Math.min(m.total,x.cap??m.total,o.k+x.v*Math.max(0,n-o.at)/1000))})}
  return m}
 // 並べ替えたとき、全チームの今の位置を固定し、動かしたチームだけ前後のチームの間（先頭なら2秒前、最後尾なら2秒後ろ）に置く
 function orderSnapshot(order,team,k){const m=livePos();const by={};m.teams.forEach(x=>by[x.t.no]=x);const n=nowSec(),pos={};
