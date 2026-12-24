@@ -371,12 +371,12 @@ function vLive(){const cr=CR,P=cr.P,now=nowSec();
  const rteams=TEAMS.slice().sort((a,b)=>(fr[a.no]??(a.op?50:99))-(fr[b.no]??(b.op?50:99))||a.no-b.no);
  const rosterTbl=list=>`<div class="scroll"><table class="roster${RL.length>5?' many':''}"><thead><tr><th class="n">順位</th><th>${!D2?'大学':rday===1?'往路':'復路'}</th>${RL.map(L=>`<th title="${L.n}区（${esc(L.sh||'')}まで）">${L.n}区${RL.length>5?'<br>':' '}<button class="btn pbb" data-act="pb" data-leg="${L.n}" aria-haspopup="dialog" aria-label="${L.n}区の選手を自己ベスト順に見る">${RL.length>5?'PB':'PB順'}</button></th>`).join('')}</tr></thead><tbody>${list.map(tm=>`<tr><td class="n">${fr[tm.no]?fr[tm.no]+'位':tm.op?'OP':'—'}</td><th scope="row">${tchip(tm.no)}${esc(tm.s)}</th>${RL.map(L=>{const ru=runnerOf(tm.no,L.n);const now=curLeg[tm.no]===L.n&&rday===tday;return `<td class="${now?'now':''}">${ru?(()=>{const ch=isChanged(tm.no,L.n);return `<button class="rn${ch?' chg':''}" data-act="rinfo" data-t="${tm.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(ru))}（${ru.g}年）${ch?'・当日変更':''}">${esc(surname(ru))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`})():'<span class="runner">未定</span>'}${now?'<span class="sr">（走行中）</span>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
  const half=Math.ceil(rteams.length/2);const roster=`<h3 class="sr">${!D2?'':rday===1?'往路':'復路'}の選手一覧</h3><div class="roster2">${[rteams.slice(0,half),rteams.slice(half)].map(list=>rosterTbl(list)).join('')}</div>`;
- return `<div class="livehead"><h2>現在の順番</h2><div class="bar"><button class="chip" data-act="trk" data-m="near" aria-pressed="${!ui.trackAll}">先頭〜最後尾</button><button class="chip" data-act="trk" data-m="all" aria-pressed="${!!ui.trackAll}">コース全体</button><span class="vsep" aria-hidden="true"></span>${D2?`<span class="muted">選手一覧</span><button class="chip" data-act="rday" data-d="1" aria-pressed="${rday===1}">往路</button><button class="chip" data-act="rday" data-d="2" aria-pressed="${rday===2}">復路</button>`:''}<button class="chip" data-act="howto" aria-expanded="${!!ui.howto}">図の見方</button><button class="chip" data-act="inopen" aria-haspopup="dialog">通過入力</button><button class="chip" data-act="popord" title="下の表（大学の順番）を別の画面で開きます">順番を別画面で</button><span class="vsep" aria-hidden="true"></span><button class="chip" data-act="shift" data-s="-30" title="全大学の位置を30秒ぶん後ろへずらします（順番は変わりません）">◀ 全体を30秒戻す</button><button class="chip" data-act="shift" data-s="30" title="全大学の位置を30秒ぶん前へずらします（順番は変わりません）">全体を30秒進める ▶</button><span class="muted" id="trackinfo"></span></div></div>
+ return `<div class="livehead"><h2>現在の順番</h2><div class="bar"><button class="chip" data-act="trk" data-m="near" aria-pressed="${!ui.trackAll}">先頭〜最後尾</button><button class="chip" data-act="trk" data-m="all" aria-pressed="${!!ui.trackAll}">コース全体</button><span class="vsep" aria-hidden="true"></span>${D2?`<span class="muted">選手一覧</span><button class="chip" data-act="rday" data-d="1" aria-pressed="${rday===1}">往路</button><button class="chip" data-act="rday" data-d="2" aria-pressed="${rday===2}">復路</button>`:''}<button class="chip" data-act="howto" aria-expanded="${!!ui.howto}">図の見方</button><button class="chip" data-act="inopen" aria-haspopup="dialog">通過入力</button><button class="chip" data-act="popord" title="下の表（大学の順番）を別の画面で開きます">順番を別画面で</button><span class="vsep" aria-hidden="true"></span><button class="chip" data-act="shift" data-s="-30" title="全大学の位置を30秒ぶん後ろへずらします（順番は変わりません）">◀ 30秒戻す</button><button class="chip" data-act="shift" data-s="30" title="全大学の位置を30秒ぶん前へずらします（順番は変わりません）">30秒進める ▶</button><span class="muted" id="trackinfo"></span></div></div>
  <div class="track" id="track" role="group" aria-label="各大学の推定位置を四角で示したコース図。四角をクリックすると選手を表示、左右にドラッグすると順番を入れ替えられます"></div><div class="card pick" id="trackpick" hidden aria-live="polite"></div>
  ${ui.howto?`<div class="howto"><p class="muted">名字をクリックすると自己ベストが出ます。名字の下線がオレンジの選手は当日変更です。コース図の細い点線は、先頭から1分ごとの差の目安です（先頭のペースで距離に直しています）。四角の色は大学ごとの色（設定タブで変更できます）、黄色の縁取り＝先頭、${SEED&&tenth0()?`水色の縁取り＝${SEED}位（シード圏の最後）、`:''}点線＝オープン参加。位置は最後の通過記録とペースから推定した目安です。ほかの大学が通過済みの地点では、通過を入力するまでその手前で止まります。まだ誰も通過していない地点（中継所も）は、そのまま進みます。</p></div>`:''}
  ${roster}
  ${fx?`<div class="card">手で並べ替えた順番を表示しています（${fmt(S.liveFix.sec)}に変更）。次に通過記録を入力すると自動の順番に戻ります。<div class="bar" style="margin:8px 0 0"><button class="btn" data-act="lf-clear">自動の順番に戻す</button></div></div>`:''}
- <p class="muted">テレビに「先頭から○秒」と出たら、右端の「先頭との見た目の差」に秒数（12 や 1:05）を入れて Enter を押すと、その差の位置に移って順番も並び替わります（次の大学の欄に移るので続けて入力できます。薄い数字は今の推定差です）。<b>入れるのは道路の上での見た目の差です。</b>繰り上げスタートや復路の時差・一斉スタートを含めた総合タイムの差ではありません（総合の差は自動で計算します）。コース図の四角をクリックすると、その大学の今の走者と全区間のオーダーが出ます。上の「全体を30秒戻す／進める」で、テレビより進みすぎ・遅れすぎのときに全大学の位置をまとめてずらせます（順番は変わらず、次に通過を入力すると自動の位置に戻ります）。「順番を別画面で」を押すと、この表を別の画面で開けます（15秒ごとに更新）。行の左の ⠿ をドラッグするか、四角を左右にドラッグすると、テレビで見た順番に並べ替えられます（表とコース図の両方に反映されます）。「順位（図の順）」はコース図の並び順です。「総合順位」は最後に通過した地点での総合タイムによる順位で（▲▼は前の地点からの変化）、総合のトップ差もその地点でのものです。</p>
+ <p class="muted">テレビに「先頭から○秒」と出たら、右端の「先頭との見た目の差」に秒数（12 や 1:05）を入れて Enter を押すと、その差の位置に移って順番も並び替わります（次の大学の欄に移るので続けて入力できます。薄い数字は今の推定差です）。<b>入れるのは道路の上での見た目の差です。</b>繰り上げスタートや復路の時差・一斉スタートを含めた総合タイムの差ではありません（総合の差は自動で計算します）。コース図の四角をクリックすると、その大学の今の走者と全区間のオーダーが出ます。上の「◀ 30秒戻す」「30秒進める ▶」で、テレビより進みすぎ・遅れすぎのときに全大学の位置をまとめてずらせます（順番は変わらず、次に通過を入力すると自動の位置に戻ります）。「順番を別画面で」を押すと、この表を別の画面で開けます（15秒ごとに更新）。行の左の ⠿ をドラッグするか、四角を左右にドラッグすると、テレビで見た順番に並べ替えられます（表とコース図の両方に反映されます）。「順位（図の順）」はコース図の並び順です。「総合順位」は最後に通過した地点での総合タイムによる順位で（▲▼は前の地点からの変化）、総合のトップ差もその地点でのものです。</p>
  <div class="scroll"><table class="stack" id="livetable"><thead><tr><th class="n">走行順</th><th>大学・走者</th><th>いまの位置</th><th class="n">順位（図の順）</th><th class="n">総合順位（通過時）</th><th class="n">総合のトップ差（通過時）</th><th class="n">前のチームとの見た目の差</th><th class="n">先頭との見た目の差<div class="runner">道路上の差を入力</div></th></tr></thead><tbody>${body}</tbody></table></div>`}
 
 const tenth0=()=>SEED&&SEED<TEAMS.filter(x=>!x.op).length;
@@ -758,6 +758,7 @@ function vSettings(){const s=S.set;const mids=LEGS.map(L=>`<label class="f">${L.
  <p class="muted">本番と練習は別々に保存されます。練習では、エントリー選手の記録をもとにした架空のレースを作って操作を試せます。</p>
  <div class="bar">${ui.slot==='practice'?'<button class="btn pri" data-act="gen-fresh">今スタートしたことにして、最初から練習する</button>'+(D2?'<button class="btn" data-act="gen-fuku">復路の練習を始める（1分後に時差スタート）</button>':'')+'<button class="btn" data-act="gen">練習用の架空レースを作る</button><button class="btn" data-act="gen-mid">走っている途中の架空レースを作る（50分前にスタート）</button>':''}<button class="btn" data-act="clear">この${SLOTNAME[ui.slot]}の通過記録を全部消す</button></div></div>
  <div class="card"><h3 style="margin-top:0">大学の色</h3><p class="muted">コース図の四角や一覧の色です。この端末だけに保存されます。</p><div class="colgrid">${TEAMS.map(tm=>`<label><input type="color" data-act="tcol" data-t="${tm.no}" value="${tcol(tm.no)}" aria-label="${esc(tm.s)}の色">${esc(tm.s)}</label>`).join('')}</div><div class="bar" style="margin:10px 0 0"><button class="btn" data-act="tcol-reset">最初の色に戻す</button></div></div>
+ <div class="card"><h3 style="margin-top:0">通過入力の開き方</h3><div class="bar"><button class="chip" data-act="inwin" data-m="dlg" aria-pressed="${!ui.inWin}">同じ画面に重ねる</button><button class="chip" data-act="inwin" data-m="win" aria-pressed="${!!ui.inWin}">別ウィンドウで開く</button></div><p class="muted">「別ウィンドウで開く」にすると、通過入力が別のウィンドウで開きます。OBS などのウィンドウキャプチャで元の画面だけを映しているとき、入力画面が映りません（OBS のキャプチャ方法は「Windows 10 (1903以降)」がおすすめ）。ブラウザがポップアップを止めたときや Claude のアーティファクトの中では、同じ画面に重ねて開きます。</p></div>
  <div class="card"><h3 style="margin-top:0">スタート時刻と放送の遅れ</h3><div class="grid2">
  <label class="f">${D2?'往路スタート（1日目）':'スタート時刻'}<input type="text" id="set-start1" data-act="set" data-k="start1" value="${esc(s.start1)}"></label>
  ${D2?`<label class="f">復路の先頭スタート（2日目）<input type="text" id="set-start2" data-act="set" data-k="start2" value="${esc(s.start2)}"></label>
@@ -796,22 +797,24 @@ function render(){CR=C();try{$('#edition').textContent=`第${EDITION}回 ${RC.da
  $('#view').innerHTML=f();if(ENTRY_MISSING&&ui.tab!=='setup')$('#view').insertAdjacentHTML('afterbegin',`<p class="card dn">${RC.name} ${YEAR}年のエントリーがまだ登録されていません（いまは${FROM_TXT()}を仮に表示）。<a href="#setup">設定</a>の「大会と年」から読み込んでください。</p>`);$('#slotpill').textContent=SLOTNAME[ui.slot];
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+ui.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  {const d=$('#indlg');if(d.open)$('#inbody').innerHTML=vInput()}
+ if(!(tickRender&&inWinBusy()))try{drawInWin()}catch(e){}
  drawStrip();drawNow();if(ui.tab==='chart-view')drawChart();if(ui.tab==='live')drawTrack();try{updatePop()}catch(e){}
  if(keep&&keep!=='manual'&&$('#'+CSS.escape(keep)))try{$('#'+CSS.escape(keep)).focus()}catch(e){}
  saveUi()}
 
 // ---------- 操作 ----------
 function go(d){const P=points(S);let i=P.findIndex(p=>p.id===ui.pid)+d;i=Math.max(0,Math.min(P.length-1,i));ui.pid=P[i].id;render()}
-document.addEventListener('click',e=>{const pt=e.target.closest('[data-pid]');if(pt){ui.pid=pt.dataset.pid;render();if(ui.tab==='live')openInput();return}
+const onClick=e=>{const pt=e.target.closest('[data-pid]');if(pt){ui.pid=pt.dataset.pid;render();if(ui.tab==='live')openInput();return}
  const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;const a=b.dataset.act,t=+b.dataset.t;const p=curP();
  if(a==='pp')go(-1);else if(a==='pn')go(1);
  else if(a==='tap'){const list=S.passes[p.id]||[];if(list.some(x=>x.t===t))return;let s=null;
-  if(gapMode()){const g=gapSec(ui.manual);if(ui.manual.trim()!==''&&g==null){const m=$('#manual');if(m){m.setCustomValidity('秒差は 12 や 1:05 のように入力してください');m.reportValidity();m.setCustomValidity('')}return}if(g!=null&&list.length)s=Math.min(...list.map(x=>x.s))+g;ui.manual='';saveUi()}else s=hms(ui.manual);
+  if(gapMode()){const g=gapSec(ui.manual);if(ui.manual.trim()!==''&&g==null){const m=(e.target.ownerDocument||document).getElementById('manual');if(m){m.setCustomValidity('秒差は 12 や 1:05 のように入力してください');m.reportValidity();m.setCustomValidity('')}return}if(g!=null&&list.length)s=Math.min(...list.map(x=>x.s))+g;ui.manual='';saveUi()}else s=hms(ui.manual);
   if(s==null)s=nowSec()-(+S.set.delay||0);commit(S=>{const L=(S.passes[p.id]=S.passes[p.id]||[]);L.push({t,s});L.sort((a,b)=>a.s-b.s)})}
  else if(a==='howto'){ui.howto=!ui.howto;saveUi();render()}
  else if(a==='inopen')openInput();
  else if(a==='inx'){$('#indlg').close();render()}
  else if(a==='popord')openOrderPop();
+ else if(a==='inwin'){ui.inWin=b.dataset.m==='win';if(!ui.inWin&&inWinOpen())try{inWin.close()}catch(err){}saveUi();render()}
  else if(a==='shift')shiftAll(+b.dataset.s);
  else if(a==='ordx')$('#ordlg').close();
  else if(a==='entry-imp'){ENT_TXT=$('#entimp').value;const hk=hakoneText(ENT_TXT);const r=hk?{ok:true,teams:hk}:parseEntry(ENT_TXT);if(r.ok){PEND=fixNames(r.teams);ENT_MSG='読み取りました。下の結果を確かめてください。'}else{PEND=null;ENT_MSG=r.err}render()}
@@ -855,8 +858,8 @@ document.addEventListener('click',e=>{const pt=e.target.closest('[data-pid]');if
  else if(a==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#copied').textContent='コピーしました',()=>$('#copied').textContent='コピーできませんでした')}
  else if(a==='import'){try{const n=fix(JSON.parse($('#imp').value));commit(S=>{Object.assign(S,n)})}catch(err){$('#imp').value='読み込めませんでした: '+err.message}}
  else if(a==='install'){desk.install.state().then(st=>st==='installed'?desk.install.open?.():desk.install.request()).catch(()=>{})}
-});
-document.addEventListener('change',e=>{const el=e.target,a=el.dataset.act;if(!a)return;if(a==='year'){ui[YKEY]=+el.value;saveUi();location.reload();return}if(a==='race'){ui.race=el.value;saveUi();location.reload();return}if(a==='entpdf'){handlePdf(el.files&&el.files[0]);el.value='';return}const p=curP();
+};document.addEventListener('click',onClick);
+const onChange=e=>{const el=e.target,a=el.dataset.act;if(!a)return;if(a==='year'){ui[YKEY]=+el.value;saveUi();location.reload();return}if(a==='race'){ui.race=el.value;saveUi();location.reload();return}if(a==='entpdf'){handlePdf(el.files&&el.files[0]);el.value='';return}const p=curP();
  if(a==='pick'){ui.pid=el.value;render()}
  else if(a==='tcol'){ui.colors=ui.colors||{};ui.colors[TM[+el.dataset.t].s]=el.value;saveUi();render()}
  else if(a==='lgap'){const g=gapSec(el.value);if(g==null){el.value='';return}applyGap(+el.dataset.t,g)}
@@ -865,8 +868,8 @@ document.addEventListener('change',e=>{const el=e.target,a=el.dataset.act;if(!a)
  else if(a==='set'){const k=el.dataset.k;const v=k==='delay'?Math.max(0,+el.value||0):el.value;if(k!=='delay'&&hms(v)==null)return;commit(S=>{S.set[k]=v})}
  else if(a==='kuri-min'){commit(S=>{const v=+el.value;if(v>0)S.set.kuri[el.dataset.l]=Math.max(1,v);else delete S.set.kuri[el.dataset.l]})}
  else if(a==='mids'){const l=+el.dataset.l;const v=el.value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);commit(S=>{S.set.mids[l]=v})}
-});
-document.addEventListener('input',e=>{if(e.target.id==='manual'){ui.manual=e.target.value;saveUi()}});
+};document.addEventListener('change',onChange);
+const onInput=e=>{if(e.target.id==='manual'){ui.manual=e.target.value;saveUi()}};document.addEventListener('input',onInput);
 // ---------- 現在の順番のドラッグ並べ替え ----------
 let drag=null;
 const saveLive=(o,addPos)=>{let order=o;if(!order){const tb=$('#livetable tbody');if(!tb)return;order=[...tb.children].map(r=>+r.dataset.t)}const old=(liveFixOrder()&&S.liveFix.pos)||{};commit(S=>{S.liveFix={sec:nowSec(),order,pos:Object.assign({},old,addPos||{})}})};
@@ -887,11 +890,19 @@ function openOrderPop(){if(ordWin&&!ordWin.closed){try{ordWin.focus()}catch(e){}
  if(w){try{const th=document.documentElement.dataset.theme;w.document.open();w.document.write(`<!DOCTYPE html><html lang="ja"${th?` data-theme="${th}"`:''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(RC.name)} 大学の順番</title><style>${document.querySelector('style').textContent}main{padding-block:8px 20px}</style></head><body><main class="wrap"><h2>${esc(RC.name)} 大学の順番</h2><div id="pb"></div></main></body></html>`);w.document.close();ordWin=w;updatePop();return}catch(e){try{w.close()}catch(_){}}}
  const d=$('#ordlg');if(!d.open)d.showModal();updatePop()}
 $('#ordlg').addEventListener('click',e=>{if(e.target.id==='ordlg')e.target.close()});
-function openInput(){const d=$('#indlg');$('#inbody').innerHTML=vInput();if(!d.open)d.showModal()}
+// ---------- 通過入力を別ウィンドウで（OBSのウィンドウキャプチャに映らないように） ----------
+let inWin=null,tickRender=false;const inWinOpen=()=>!!(inWin&&!inWin.closed);
+const inWinBusy=()=>{if(!inWinOpen())return false;try{const a=inWin.document.activeElement;return !!a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)}catch(e){return false}};
+function drawInWin(){if(!inWinOpen())return;const d=inWin.document,b=d.getElementById('inbody');if(!b)return;const ae=d.activeElement,id=ae&&ae.id;b.innerHTML=vInput();
+ if(id){const el=d.getElementById(id);if(el)try{el.focus();if(el.setSelectionRange&&typeof el.value==='string')el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
+function openInWin(){if(inWinOpen()){try{inWin.focus()}catch(e){}drawInWin();return true}let w=null;try{w=window.open('','ekiden-input','width=1100,height=820')}catch(e){}if(!w)return false;
+ try{const th=document.documentElement.dataset.theme;w.document.open();w.document.write(`<!DOCTYPE html><html lang="ja"${th?` data-theme="${th}"`:''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(RC.name)} 通過入力</title><style>${document.querySelector('style').textContent}main{padding-block:8px 20px}</style></head><body><main class="wrap"><h2>通過入力</h2><div id="inbody"></div></main></body></html>`);w.document.close();
+  w.document.addEventListener('click',onClick);w.document.addEventListener('change',onChange);w.document.addEventListener('input',onInput);inWin=w;drawInWin();return true}catch(e){try{w.close()}catch(_){}return false}}
+function openInput(){if(ui.inWin&&openInWin())return;const d=$('#indlg');$('#inbody').innerHTML=vInput();if(!d.open)d.showModal()}
 function route(){const h=location.hash.slice(1);if(h==='input'){ui.tab='live';history.replaceState(null,'','#live');render();openInput();return}ui.tab=VIEWS[h]?h:(VIEWS[ui.tab]?ui.tab:'live');render()}
 addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{drawStrip();if(ui.tab==='chart-view')drawChart();if(ui.tab==='live')drawTrack()});ro.observe(document.body);
-setInterval(()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+two(d.getMinutes())+':'+two(d.getSeconds());if(ui.tab==='live'&&!drag){const ae=document.activeElement;if(d.getSeconds()%15===0&&!(ae&&ae.classList&&ae.classList.contains('lg'))&&!$('#indlg').open)render();else drawTrack()}if(d.getSeconds()%15===0&&(ui.tab!=='live'||$('#indlg').open))try{updatePop()}catch(e){}},1000);
+setInterval(()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+two(d.getMinutes())+':'+two(d.getSeconds());if(ui.tab==='live'&&!drag){const ae=document.activeElement;if(d.getSeconds()%15===0&&!(ae&&ae.classList&&ae.classList.contains('lg'))&&!$('#indlg').open){tickRender=true;try{render()}finally{tickRender=false}}else drawTrack()}if(d.getSeconds()%15===0&&(ui.tab!=='live'||$('#indlg').open))try{updatePop()}catch(e){}},1000);
 window.claude?.hot?.snapshot?.(()=>({ui}));
 route();
 }
