@@ -101,6 +101,7 @@ table.lus{font-size:15px}table.lus th,table.lus td{padding:4px 7px;white-space:n
 textarea{width:100%;min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.stack tr.seed{border-bottom:2px solid var(--acc)}.stack tr.seed td{border:0}#chart{height:400px}}
 @media(prefers-reduced-motion:reduce){.tb:active{transform:none}}
+.card.pick .prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}.card.pick .pn{font-size:28px}.card.pick .pbs{display:flex;flex-wrap:wrap;gap:8px 22px}.card.pick .pbx{display:flex;flex-direction:column;line-height:1.15}.card.pick .pbx small{font-size:13px;color:var(--sub)}.card.pick .pbx b{font:700 24px Inter,sans-serif;font-variant-numeric:tabular-nums}.plegs{grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));font-size:17px}.plegs li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:baseline}.plegs .nm{overflow:hidden;text-overflow:ellipsis}.plegs .lpb{display:flex;gap:12px;color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}.plegs .lp{min-width:5.6em;text-align:right}.plegs .lp small{font-size:11px;margin-right:3px;opacity:.8}.plegs li.now .lpb{color:inherit}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -376,7 +377,7 @@ function vLive(){const cr=CR,P=cr.P,now=nowSec();
  ${ui.howto?`<div class="howto"><p class="muted">名字をクリックすると自己ベストが出ます。名字の下線がオレンジの選手は当日変更です。コース図の細い点線は、先頭から1分ごとの差の目安です（先頭のペースで距離に直しています）。四角の色は大学ごとの色（設定タブで変更できます）、黄色の縁取り＝先頭、${SEED&&tenth0()?`水色の縁取り＝${SEED}位（シード圏の最後）、`:''}点線＝オープン参加。位置は最後の通過記録とペースから推定した目安です。ほかの大学が通過済みの地点では、通過を入力するまでその手前で止まります。まだ誰も通過していない地点（中継所も）は、そのまま進みます。</p></div>`:''}
  ${roster}
  ${fx?`<div class="card">手で並べ替えた順番を表示しています（${fmt(S.liveFix.sec)}に変更）。次に通過記録を入力すると自動の順番に戻ります。<div class="bar" style="margin:8px 0 0"><button class="btn" data-act="lf-clear">自動の順番に戻す</button></div></div>`:''}
- <p class="muted">テレビに「先頭から○秒」と出たら、右端の「先頭との見た目の差」に秒数（12 や 1:05）を入れて Enter を押すと、その差の位置に移って順番も並び替わります（次の大学の欄に移るので続けて入力できます。薄い数字は今の推定差です）。<b>入れるのは道路の上での見た目の差です。</b>繰り上げスタートや復路の時差・一斉スタートを含めた総合タイムの差ではありません（総合の差は自動で計算します）。コース図の四角をクリックすると、その大学の今の走者と全区間のオーダーが出ます。上の「◀ 30秒戻す」「30秒進める ▶」で、テレビより進みすぎ・遅れすぎのときに全大学の位置をまとめてずらせます（順番は変わらず、次に通過を入力すると自動の位置に戻ります）。「順番を別画面で」を押すと、この表を別の画面で開けます（15秒ごとに更新）。行の左の ⠿ をドラッグするか、四角を左右にドラッグすると、テレビで見た順番に並べ替えられます（表とコース図の両方に反映されます）。「順位（図の順）」はコース図の並び順です。「総合順位」は最後に通過した地点での総合タイムによる順位で（▲▼は前の地点からの変化）、総合のトップ差もその地点でのものです。</p>
+ <p class="muted">テレビに「先頭から○秒」と出たら、右端の「先頭との見た目の差」に秒数（12 や 1:05）を入れて Enter を押すと、その差の位置に移って順番も並び替わります（次の大学の欄に移るので続けて入力できます。薄い数字は今の推定差です）。<b>入れるのは道路の上での見た目の差です。</b>繰り上げスタートや復路の時差・一斉スタートを含めた総合タイムの差ではありません（総合の差は自動で計算します）。コース図の四角をクリックすると、その大学の今の走者と全区間のオーダーが出ます。上の「◀ 30秒戻す」「30秒進める ▶」で、テレビより進みすぎ・遅れすぎのときに全大学の位置をまとめてずらせます（順番は変わらず、次に通過を入力すると自動の位置に戻ります）。「順番を別画面で」を押すと、この表を別の画面で開けます（15秒ごとに更新。別画面でも見た目の差の入力と30秒戻す・進めるができます）。行の左の ⠿ をドラッグするか、四角を左右にドラッグすると、テレビで見た順番に並べ替えられます（表とコース図の両方に反映されます）。「順位（図の順）」はコース図の並び順です。「総合順位」は最後に通過した地点での総合タイムによる順位で（▲▼は前の地点からの変化）、総合のトップ差もその地点でのものです。</p>
  <div class="scroll"><table class="stack" id="livetable"><thead><tr><th class="n">走行順</th><th>大学・走者</th><th>いまの位置</th><th class="n">順位（図の順）</th><th class="n">総合順位（通過時）</th><th class="n">総合のトップ差（通過時）</th><th class="n">前のチームとの見た目の差</th><th class="n">先頭との見た目の差<div class="runner">道路上の差を入力</div></th></tr></thead><tbody>${body}</tbody></table></div>`}
 
 const tenth0=()=>SEED&&SEED<TEAMS.filter(x=>!x.op).length;
@@ -465,11 +466,11 @@ function trackModel(){const cr=CR,P=cr.P,now=nowSec();const day=raceDay(cr);cons
  return{teams,total,DP,km,day}}
 const laneMem={};let pickT=null;
 function drawPick(m){const el=$('#trackpick');if(!el)return;const x=pickT!=null&&m.teams.find(y=>y.t.no===pickT);if(!x){el.hidden=true;el.innerHTML='';return}el.hidden=false;
- const t=x.t,ru=x.leg?runnerOf(t.no,x.leg):null,pb=r=>[r.pb5&&'5000m '+r.pb5,r.pb10&&'10000m '+r.pb10,r.pbh&&'ハーフ '+r.pbh].filter(Boolean).join('　');
+ const t=x.t,ru=x.leg?runnerOf(t.no,x.leg):null,pbL=r=>[r.pb5&&'5000m '+r.pb5,r.pb10&&'10000m '+r.pb10,r.pbh&&'ハーフ '+r.pbh].filter(Boolean).join('　'),pbB=r=>[['5000m',r.pb5],['10000m',r.pb10],['ハーフ',r.pbh]].filter(a=>a[1]).map(([k,v])=>`<span class="pbx"><small>${k}</small><b>${esc(v)}</b></span>`).join('');
  const lastTxt=x.last?`${x.last.p.leg}区 ${esc(x.last.p.name)} ${fmt(x.last.r.t)}通過`:'まだ通過記録なし';
- const legs=LEGS.map(L=>{const r=runnerOf(t.no,L.n);return `<li class="${L.n===x.leg&&!x.fin?'now':''}"><span class="lg">${L.n}区</span>${r?esc(runnerName(r))+`<span class="runner">（${r.g}年）</span>`:'<span class="runner">未定</span>'}${isChanged(t.no,L.n)?'<span class="tag">変更</span>':''}</li>`}).join('');
+ const legs=LEGS.map(L=>{const r=runnerOf(t.no,L.n);return `<li class="${L.n===x.leg&&!x.fin?'now':''}"><span class="lg">${L.n}区</span><span class="nm">${r?esc(runnerName(r))+`<span class="runner">（${r.g}年）</span>`:'<span class="runner">未定</span>'}${isChanged(t.no,L.n)?'<span class="tag">変更</span>':''}</span>${r?`<span class="lpb">${[['5000',r.pb5],['10000',r.pb10],['ハーフ',r.pbh]].map(([k,v])=>`<span class="lp"><small>${k}</small>${v?esc(v):'—'}</span>`).join('')}</span>`:''}</li>`}).join('');
  const html=`<div class="ph"><b>${esc(t.s)}</b>${t.op?'<span class="tag o">OP</span>':''}<span class="muted">${x.fin?'ゴール・':x.rank?'総合 '+x.rank+'位・':''}${lastTxt}</span><button class="btn" data-act="pick-x">閉じる</button></div>
- ${x.fin?'<p>ゴールしました。</p>':ru?`<div class="pr"><span class="muted">${x.leg}区を走行中</span><div class="pn">${esc(runnerName(ru))}<span class="runner">（${ru.g}年）</span>${ru.c?'<span class="tag o">主将</span>':''}${isChanged(t.no,x.leg)?'<span class="tag">変更</span>':''}</div><div class="runner">${pb(ru)}</div></div>`:`<p class="muted">${x.leg}区の走者が未登録です（オーダー登録タブで入力できます）。</p>`}
+ ${x.fin?'<p>ゴールしました。</p>':ru?`<div class="pr"><span class="muted">${x.leg}区を走行中</span><div class="prow"><div class="pn">${esc(runnerName(ru))}<span class="runner">（${ru.g}年）</span>${ru.c?'<span class="tag o">主将</span>':''}${isChanged(t.no,x.leg)?'<span class="tag">変更</span>':''}</div><div class="pbs">${pbB(ru)||'<span class="muted">自己ベストの記録なし</span>'}</div></div></div>`:`<p class="muted">${x.leg}区の走者が未登録です（オーダー登録タブで入力できます）。</p>`}
  <ol class="plegs">${legs}</ol>`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}
 // 手で並べ替えた順番・置いた位置を反映した推定位置
 function livePos(){const m=trackModel();
@@ -484,11 +485,11 @@ function orderSnapshot(order,team,k){const m=livePos();const by={};m.teams.forEa
 function shiftAll(sec){const m=livePos();const n=nowSec();const order=m.teams.slice().sort((a,b)=>b.pos-a.pos||(a.ord??0)-(b.ord??0)||(a.rank??99)-(b.rank??99)).map(x=>x.t.no);const pos={};
  m.teams.forEach(x=>{if(x.fin||x.wait)return;const k=Math.max(m.day===2?-1e9:0,Math.min(x.cap??m.total,x.pos+x.v*sec/1000));pos[x.t.no]={k,at:n}});if(Object.keys(pos).length)saveLive(order,pos)}
 // 先頭との秒差を入れたチームを、その差の位置に置いて並べ直す
-function applyGap(team,g){const m=livePos();const me=m.teams.find(x=>x.t.no===team);if(!me||me.fin)return;const others=m.teams.filter(x=>x!==me&&!x.fin);if(!others.length)return;
+function applyGap(team,g,box){const m=livePos();const me=m.teams.find(x=>x.t.no===team);if(!me||me.fin)return;const others=m.teams.filter(x=>x!==me&&!x.fin);if(!others.length)return;
  const lead=others.reduce((a,b)=>b.pos>a.pos?b:a);const k=Math.max(m.day===2?-1e9:0,lead.pos-lead.v*g/1000);me.pos=k;
  const rows=[...document.querySelectorAll('#livetable tbody tr')].map(r=>+r.dataset.t);const ri=n=>{const i=rows.indexOf(n);return i<0?999:i};
  const order=m.teams.slice().sort((a,b)=>b.pos-a.pos||ri(a.t.no)-ri(b.t.no)).map(x=>x.t.no);
- saveLive(order,orderSnapshot(order,team,k));const nx=order[order.indexOf(team)+1];setTimeout(()=>{const e=nx!=null&&$('#lg-'+nx);if(e)e.focus()},0)}
+ saveLive(order,orderSnapshot(order,team,k));const nx=order[order.indexOf(team)+1];setTimeout(()=>{const e=nx!=null&&(box?box.querySelector(`[data-act=lgap][data-t="${nx}"]`):$('#lg-'+nx));if(e)e.focus()},0)}
 // ---------- 区ごとの自己ベスト順ポップアップ ----------
 let pbLeg=1,pbKey='pb10';const pbSec=s=>{if(!s)return null;const p=String(s).split(':').map(Number);if(p.some(isNaN))return null;return p.reduce((a,b)=>a*60+b,0)};
 const PBK=[['pb5','5000m'],['pb10','10000m'],['pbh','ハーフ']];
@@ -599,10 +600,30 @@ function vOrder(){const t=TM[ui.team];const chips=TEAMS.map(x=>`<button class="c
  const opt=i=>`<option value="-1">—（未定）</option>`+t.runners.map((r,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(runnerName(r))}（${r.g}年）${r.pb10?' 10000m '+r.pb10:''}${r.pbh?' ハーフ '+r.pbh:''}</option>`).join('');
  const legs=LEGS.map(L=>{const i=S.order[t.no]&&S.order[t.no][L.n-1];return `<label class="f">${L.n}区（${L.km}km → ${esc(L.sh)}）<select id="ord-${L.n}" data-act="ord" data-l="${L.n}">${opt(i==null?-1:i)}</select></label>`}).join('');
  const used={};LEGS.forEach(L=>{const i=S.order[t.no]&&S.order[t.no][L.n-1];if(i!=null&&i>=0)used[i]=L.n});
- const roster=t.runners.map((r,j)=>`<tr><td>${esc(runnerName(r))}${r.c?'<span class="tag o">主将</span>':''}${r.u?`<div class="runner">${esc(r.u)}</div>`:''}</td><td class="n">${r.g}</td><td class="n">${r.pb5}</td><td class="n">${r.pb10}</td><td class="n">${r.pbh}</td><td class="n">${used[j]?used[j]+'区':''}</td></tr>`).join('');
+ const roster=t.runners.map((r,j)=>`<tr><td>${esc(runnerName(r))}${r.c?'<span class="tag o">主将</span>':''}${r.u?`<div class="runner">${esc(r.u)}</div>`:''}</td><td class="n">${r.g}</td><td class="n">${r.pb5||''}</td><td class="n">${r.pb10||''}</td><td class="n">${r.pbh||''}</td><td class="n">${used[j]?used[j]+'区':''}</td></tr>`).join('');
+ const ed=ROS_D&&ROS_D.team===t.no;
+ const ein=(j,f,v,w,ph,lb)=>`<input type="text" data-re="${j}" data-f="${f}" value="${esc(v??'')}" style="width:${w}"${ph?` placeholder="${ph}"`:''} aria-label="${lb}">`;
+ const erows=ed?ROS_D.rows.map((r,j)=>`<tr><td>${ein(j,'n',r.n,'11em','例 山田 太郎','氏名')}${j>=t.runners.length?'<span class="tag o">追加</span>':''}</td><td class="n"><input type="number" data-re="${j}" data-f="g" value="${esc(r.g??'')}" min="1" max="6" style="width:4.5em" aria-label="学年"></td><td class="n">${ein(j,'pb5',r.pb5,'7em','13:45.00','5000mの記録')}</td><td class="n">${ein(j,'pb10',r.pb10,'7em','28:30.00','10000mの記録')}</td><td class="n">${ein(j,'pbh',r.pbh,'7em','1:02:30','ハーフの記録')}</td><td class="n">${used[j]?used[j]+'区':''}</td></tr>`).join(''):'';
  return `<h2>選手一覧</h2><div class="chips">${chips}</div>
  <p class="muted">${esc(t.name)}　エントリー${t.runners.length}人${(()=>{if(t.avg10)return `の10000m上位10人平均 ${t.avg10}`;const v=t.runners.map(r=>pbSec(r.pb10)).filter(x=>x!=null).sort((a,b)=>a-b).slice(0,10);if(v.length<10)return "";const s=v.reduce((a,b)=>a+b,0)/10;return `の10000m上位10人平均 ${Math.floor(s/60)}:${(s%60).toFixed(2).padStart(5,"0")}`})()}。走る区間は<a href="#lineup">オーダー登録</a>で入れます。</p>
- <h3>エントリー選手（公認ベスト）</h3><div class="scroll"><table class="stack"><thead><tr><th>氏名</th><th class="n">学年</th><th class="n">5000m</th><th class="n">10000m</th><th class="n">ハーフ</th><th class="n">区間</th></tr></thead><tbody>${roster}</tbody></table></div>`}
+ <h3>エントリー選手（公認ベスト）</h3>
+  ${ed?`<p class="muted">記録は 13:45.12（5000m・10000m）や 1:02:30（ハーフ）のように入れます。空欄にすると記録なしになります。「保存する」を押すと、この端末（クラウドにつながっているときはクラウドにも）に保存して画面を読み込み直します。</p>`:''}
+  <div class="bar">${ed?`<button class="btn pri" data-act="ros-save">保存する</button><button class="btn" data-act="ros-add">＋ 選手を追加</button><button class="btn" data-act="ros-cancel">やめる</button><span class="muted" id="rosmsg" role="status">${esc(ROS_MSG)}</span>`:`<button class="btn" data-act="ros-edit">自己ベストを更新・選手を追加</button>`}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>氏名</th><th class="n">学年</th><th class="n">5000m</th><th class="n">10000m</th><th class="n">ハーフ</th><th class="n">区間</th></tr></thead><tbody>${ed?erows:roster}</tbody></table></div>`}
+// ---------- 選手の自己ベストの編集・選手の追加 ----------
+let ROS_D=null,ROS_MSG='';
+function rosEdit(){const t=TM[ui.team];ROS_MSG='';ROS_D={team:t.no,rows:t.runners.map(r=>({n:runnerName(r),g:r.g,pb5:r.pb5||'',pb10:r.pb10||'',pbh:r.pbh||''}))};render()}
+function rosSave(){const d=ROS_D;if(!d)return;const t=TM[d.team];const idx=TEAMS.indexOf(t);const say=m=>{ROS_MSG=m;const e=$('#rosmsg');if(e)e.textContent=m};
+ const nz=s=>String(s??'').normalize('NFKC').trim().replace(/[：]/g,':').replace(/[．]/g,'.');const okT=s=>s===''||(/^\d{1,2}(:\d{2}){1,2}(\.\d{1,2})?$/.test(s)&&pbSec(s)!=null);
+ const cp=JSON.parse(JSON.stringify(ENTRY));const tm=cp[idx];if(!tm){say('保存できませんでした');return}tm.runners=tm.runners||[];let pb10chg=false;
+ for(let j=0;j<d.rows.length;j++){const r=d.rows[j],old=tm.runners[j];const n=String(r.n??'').trim().replace(/[\s\u3000]+/g,'\u3000');
+  if(!n){if(old){say((j+1)+'人目の氏名が空です');return}continue}
+  const f={pb5:nz(r.pb5),pb10:nz(r.pb10),pbh:nz(r.pbh)};for(const k in f)if(!okT(f[k])){say(`${n.replace(/\u3000/g,' ')}の${k==='pb5'?'5000m':k==='pb10'?'10000m':'ハーフ'}「${f[k]}」が読めません（例 13:45.12、1:02:30）`);return}
+  const g=parseInt(nz(r.g),10);
+  if(old){if(runnerName(old)!==n.replace(/\u3000/g,' '))old.n=n;if(g>=1&&g<=6)old.g=g;if((old.pb10||'')!==f.pb10)pb10chg=true;for(const k in f){if(f[k])old[k]=f[k];else delete old[k]}}
+  else{const nr={n,g:g>=1&&g<=6?g:1};for(const k in f)if(f[k])nr[k]=f[k];fixNames([{runners:[nr]}]);tm.runners.push(nr);if(f.pb10)pb10chg=true}}
+ if(pb10chg)delete tm.avg10;
+ say('保存しています…');saveEntry(JSON.stringify(cp)).then(()=>location.reload())}
 
 // ---------- エントリーの読み込み（PDF・貼り付け）----------
 let ENT_TXT='',ENT_MSG='',ENT_BUSY=false,PEND=null;
@@ -798,7 +819,7 @@ function render(){CR=C();try{$('#edition').textContent=`第${EDITION}回 ${RC.da
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+ui.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  {const d=$('#indlg');if(d.open)$('#inbody').innerHTML=vInput()}
  if(!(tickRender&&inWinBusy()))try{drawInWin()}catch(e){}
- drawStrip();drawNow();if(ui.tab==='chart-view')drawChart();if(ui.tab==='live')drawTrack();try{updatePop()}catch(e){}
+ drawStrip();drawNow();if(ui.tab==='chart-view')drawChart();if(ui.tab==='live')drawTrack();try{updatePop(tickRender)}catch(e){}
  if(keep&&keep!=='manual'&&$('#'+CSS.escape(keep)))try{$('#'+CSS.escape(keep)).focus()}catch(e){}
  saveUi()}
 
@@ -814,6 +835,10 @@ const onClick=e=>{const pt=e.target.closest('[data-pid]');if(pt){ui.pid=pt.datas
  else if(a==='inopen')openInput();
  else if(a==='inx'){$('#indlg').close();render()}
  else if(a==='popord')openOrderPop();
+ else if(a==='ros-edit')rosEdit();
+ else if(a==='ros-cancel'){ROS_D=null;ROS_MSG='';render()}
+ else if(a==='ros-add'){if(ROS_D){ROS_D.rows.push({n:'',g:'',pb5:'',pb10:'',pbh:''});render();const l=document.querySelectorAll('[data-re][data-f=n]');const e=l[l.length-1];if(e)e.focus()}}
+ else if(a==='ros-save')rosSave();
  else if(a==='inwin'){ui.inWin=b.dataset.m==='win';if(!ui.inWin&&inWinOpen())try{inWin.close()}catch(err){}saveUi();render()}
  else if(a==='shift')shiftAll(+b.dataset.s);
  else if(a==='ordx')$('#ordlg').close();
@@ -862,14 +887,14 @@ const onClick=e=>{const pt=e.target.closest('[data-pid]');if(pt){ui.pid=pt.datas
 const onChange=e=>{const el=e.target,a=el.dataset.act;if(!a)return;if(a==='year'){ui[YKEY]=+el.value;saveUi();location.reload();return}if(a==='race'){ui.race=el.value;saveUi();location.reload();return}if(a==='entpdf'){handlePdf(el.files&&el.files[0]);el.value='';return}const p=curP();
  if(a==='pick'){ui.pid=el.value;render()}
  else if(a==='tcol'){ui.colors=ui.colors||{};ui.colors[TM[+el.dataset.t].s]=el.value;saveUi();render()}
- else if(a==='lgap'){const g=gapSec(el.value);if(g==null){el.value='';return}applyGap(+el.dataset.t,g)}
+ else if(a==='lgap'){const g=gapSec(el.value);if(g==null){el.value='';return}applyGap(+el.dataset.t,g,el.closest('#pb,#ordbody'))}
  else if(a==='time'){const t=+el.dataset.t;const L0=S.passes[p.id]||[];const ld=L0.filter(x=>x.t!==t);const s=/^\s*[+＋]/.test(el.value)?(ld.length&&gapSec(el.value)!=null?Math.min(...ld.map(x=>x.s))+gapSec(el.value):null):hms(el.value);if(s==null){el.value='';return}commit(S=>{const L=S.passes[p.id];L.find(x=>x.t===t).s=s;L.sort((a,b)=>a.s-b.s)})}
  else if(a==='ord'){const l=+el.dataset.l,v=+el.value,tn=+el.dataset.t||ui.team;commit(S=>{const o=S.order[tn]=S.order[tn]||Array(LEGS.length).fill(-1);o[l-1]=v})}
  else if(a==='set'){const k=el.dataset.k;const v=k==='delay'?Math.max(0,+el.value||0):el.value;if(k!=='delay'&&hms(v)==null)return;commit(S=>{S.set[k]=v})}
  else if(a==='kuri-min'){commit(S=>{const v=+el.value;if(v>0)S.set.kuri[el.dataset.l]=Math.max(1,v);else delete S.set.kuri[el.dataset.l]})}
  else if(a==='mids'){const l=+el.dataset.l;const v=el.value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);commit(S=>{S.set.mids[l]=v})}
 };document.addEventListener('change',onChange);
-const onInput=e=>{if(e.target.id==='manual'){ui.manual=e.target.value;saveUi()}};document.addEventListener('input',onInput);
+const onInput=e=>{if(e.target.id==='manual'){ui.manual=e.target.value;saveUi()}const re=e.target.dataset&&e.target.dataset.re;if(re!=null&&ROS_D&&ROS_D.rows[+re])ROS_D.rows[+re][e.target.dataset.f]=e.target.value};document.addEventListener('input',onInput);
 // ---------- 現在の順番のドラッグ並べ替え ----------
 let drag=null;
 const saveLive=(o,addPos)=>{let order=o;if(!order){const tb=$('#livetable tbody');if(!tb)return;order=[...tb.children].map(r=>+r.dataset.t)}const old=(liveFixOrder()&&S.liveFix.pos)||{};commit(S=>{S.liveFix={sec:nowSec(),order,pos:Object.assign({},old,addPos||{})}})};
@@ -883,11 +908,14 @@ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.close
  if(e.key==='ArrowUp'&&tr.previousElementSibling)tb.insertBefore(tr,tr.previousElementSibling);else if(e.key==='ArrowDown'&&tr.nextElementSibling)tb.insertBefore(tr.nextElementSibling,tr);else return;const order=[...tb.children].map(r=>+r.dataset.t);saveLive(order,orderSnapshot(order,+tr.dataset.t))});document.addEventListener('keydown',e=>{const bx=e.target.closest&&e.target.closest('#track .box');if(bx&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const n=+bx.dataset.t;pickT=pickT===n?null:n;drawTrack()}});
 // ---------- 大学の順番を別画面で ----------
 let ordWin=null;
-function orderTableHTML(){const tmp=document.createElement('div');tmp.innerHTML=vLive();const t=tmp.querySelector('#livetable');if(!t)return '';t.removeAttribute('id');t.classList.remove('stack');t.querySelectorAll('tr').forEach(r=>{if(r.lastElementChild)r.lastElementChild.remove()});t.querySelectorAll('.grip').forEach(g=>g.remove());t.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return '<div class="scroll">'+t.outerHTML+'</div>'}
-function updatePop(){const w=ordWin&&!ordWin.closed?ordWin:null,d=$('#ordlg');if(!w&&!d.open)return;const html=orderTableHTML()+`<p class="muted">${fmt(nowSec())} 更新（15秒ごと）。並べ替えや秒差の入力は元の画面で行います。</p>`;
- if(w)try{const b=w.document.getElementById('pb');if(b)b.innerHTML=html}catch(e){ordWin=null}if(d.open)$('#ordbody').innerHTML=html}
+function orderTableHTML(){const tmp=document.createElement('div');tmp.innerHTML=vLive();const t=tmp.querySelector('#livetable');if(!t)return '';t.removeAttribute('id');t.classList.remove('stack');t.querySelectorAll('.grip').forEach(g=>g.remove());t.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return '<div class="scroll">'+t.outerHTML+'</div>'}
+function updatePop(tick){const w=ordWin&&!ordWin.closed?ordWin:null,d=$('#ordlg');if(!w&&!d.open)return;
+ const fx=liveFixOrder();const ctl=`<div class="bar"><button class="chip" data-act="shift" data-s="-30" title="全大学の位置を30秒ぶん後ろへずらします（順番は変わりません）">◀ 30秒戻す</button><button class="chip" data-act="shift" data-s="30" title="全大学の位置を30秒ぶん前へずらします（順番は変わりません）">30秒進める ▶</button>${fx?'<button class="chip" data-act="lf-clear">自動の順番に戻す</button>':''}</div>`;
+ const html=ctl+orderTableHTML()+`<p class="muted">${fmt(nowSec())} 更新（15秒ごと）。右端の「先頭との見た目の差」に秒数（12 や 1:05）を入れて Enter を押すと、その差の位置に移って順番も並び替わります（次の大学の欄に移ります）。行のドラッグでの並べ替えは元の画面で行います。</p>`;
+ const put=(box,doc)=>{if(!box)return;const ae=doc.activeElement;const typing=ae&&box.contains(ae)&&ae.dataset&&ae.dataset.act==='lgap';if(tick&&typing&&ae.value!=='')return;const ft=typing?ae.dataset.t:null;box.innerHTML=html;if(ft){const e=box.querySelector(`[data-act=lgap][data-t="${ft}"]`);if(e)e.focus()}};
+ if(w)try{put(w.document.getElementById('pb'),w.document)}catch(e){ordWin=null}if(d.open)put($('#ordbody'),document)}
 function openOrderPop(){if(ordWin&&!ordWin.closed){try{ordWin.focus()}catch(e){}updatePop();return}let w=null;try{w=window.open('','ekiden-order','width=980,height=760')}catch(e){}
- if(w){try{const th=document.documentElement.dataset.theme;w.document.open();w.document.write(`<!DOCTYPE html><html lang="ja"${th?` data-theme="${th}"`:''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(RC.name)} 大学の順番</title><style>${document.querySelector('style').textContent}main{padding-block:8px 20px}</style></head><body><main class="wrap"><h2>${esc(RC.name)} 大学の順番</h2><div id="pb"></div></main></body></html>`);w.document.close();ordWin=w;updatePop();return}catch(e){try{w.close()}catch(_){}}}
+ if(w){try{const th=document.documentElement.dataset.theme;w.document.open();w.document.write(`<!DOCTYPE html><html lang="ja"${th?` data-theme="${th}"`:''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(RC.name)} 大学の順番</title><style>${document.querySelector('style').textContent}main{padding-block:8px 20px}</style></head><body><main class="wrap"><h2>${esc(RC.name)} 大学の順番</h2><div id="pb"></div></main></body></html>`);w.document.close();w.document.addEventListener('click',onClick);w.document.addEventListener('change',onChange);ordWin=w;updatePop();return}catch(e){try{w.close()}catch(_){}}}
  const d=$('#ordlg');if(!d.open)d.showModal();updatePop()}
 $('#ordlg').addEventListener('click',e=>{if(e.target.id==='ordlg')e.target.close()});
 // ---------- 通過入力を別ウィンドウで（OBSのウィンドウキャプチャに映らないように） ----------
@@ -902,7 +930,7 @@ function openInput(){if(ui.inWin&&openInWin())return;const d=$('#indlg');$('#inb
 function route(){const h=location.hash.slice(1);if(h==='input'){ui.tab='live';history.replaceState(null,'','#live');render();openInput();return}ui.tab=VIEWS[h]?h:(VIEWS[ui.tab]?ui.tab:'live');render()}
 addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{drawStrip();if(ui.tab==='chart-view')drawChart();if(ui.tab==='live')drawTrack()});ro.observe(document.body);
-setInterval(()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+two(d.getMinutes())+':'+two(d.getSeconds());if(ui.tab==='live'&&!drag){const ae=document.activeElement;if(d.getSeconds()%15===0&&!(ae&&ae.classList&&ae.classList.contains('lg'))&&!$('#indlg').open){tickRender=true;try{render()}finally{tickRender=false}}else drawTrack()}if(d.getSeconds()%15===0&&(ui.tab!=='live'||$('#indlg').open))try{updatePop()}catch(e){}},1000);
+setInterval(()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+two(d.getMinutes())+':'+two(d.getSeconds());if(ui.tab==='live'&&!drag){const ae=document.activeElement;if(d.getSeconds()%15===0&&!(ae&&ae.classList&&ae.classList.contains('lg'))&&!$('#indlg').open){tickRender=true;try{render()}finally{tickRender=false}}else drawTrack()}if(d.getSeconds()%15===0&&(ui.tab!=='live'||$('#indlg').open))try{updatePop(true)}catch(e){}},1000);
 window.claude?.hot?.snapshot?.(()=>({ui}));
 route();
 }
