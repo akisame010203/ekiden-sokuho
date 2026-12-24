@@ -557,11 +557,18 @@ function vLineupSimple(){
  const head=LEGS.map(L=>`<th>${L.n}区</th>`).join('');
  const rows=TEAMS.map(t=>{const o=S.order[t.no]||[];const used=new Set(o.filter(i=>i>=0));
   const cells=LEGS.map(L=>{const i=o[L.n-1]??-1;const r=i>=0?t.runners[i]:null;const ch=r&&isChanged(t.no,L.n);
-   return `<td${ch?' class="chg"':''}>${r?`<span title="${esc(runnerName(r))}（${r.g}年）${ch?'・当日変更':''}">${esc(surname(r))}</span>${ch?'<span class="sr">（当日変更）</span>':''}`:'<span class="runner">—</span>'}</td>`}).join('');
-  const res=used.size?t.runners.filter((r,j)=>!used.has(j)):[];
-  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(r=>`<span title="${esc(runnerName(r))}（${r.g}年）">${esc(surname(r))}</span>`).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}</td></tr>`}).join('');
+   return `<td${ch?' class="chg"':''}>${r?`<button class="rn" data-act="rinfo" data-t="${t.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(r))}（${r.g}年）${ch?'・当日変更':''}">${esc(surname(r))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`:'<span class="runner">—</span>'}</td>`}).join('');
+  const res=used.size?t.runners.map((r,j)=>({r,j})).filter(x=>!used.has(x.j)):[];
+  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(x=>`<button class="rn" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${x.r.g}年）">${esc(surname(x.r))}</button>`).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}</td></tr>`}).join('');
  return `<div class="scroll"><table class="lus"><thead><tr><th>大学</th>${head}<th>補欠</th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="muted">名字にカーソルを合わせるとフルネームと学年が出ます。オレンジの枠＝当日変更。補欠は、エントリーのうち1〜${LEGS.length}区に入っていない選手です。</p>`}
+ <p class="muted">名字を押すと、フルネーム・学年・自己ベストが出ます。オレンジの枠＝当日変更。補欠は、エントリーのうち1〜${LEGS.length}区に入っていない選手です。</p>`}
+// 補欠の選手1人の情報
+function openReserve(team,j){const tm=TM[team],ru=tm&&tm.runners[j];if(!ru)return;
+ const rows=PBK.map(([k,lb])=>`<tr><th scope="row">${lb}</th><td class="n"><b>${esc(ru[k]||'—')}</b></td></tr>`).join('');
+ $('#pbbody').innerHTML=`<div class="pbh"><h2 id="pbttl">${tchip(team)}${esc(runnerName(ru))}<span class="runner">（${ru.g}年）</span></h2><button class="btn" data-act="pbx">閉じる</button></div>
+ <p>${esc(tm.s)}・補欠${ru.c?'<span class="tag o">主将</span>':''}</p>
+ <table><thead><tr><th>種目</th><th class="n">自己ベスト</th></tr></thead><tbody>${rows}</tbody></table>`;
+ const d=$('#pbdlg');if(!d.open)d.showModal()}
 function vLineup(){const o0=S.order0||null;
  const sw=`<div class="bar"><span class="muted">表示</span><button class="chip" data-act="lu-view" data-m="full" aria-pressed="${!ui.luSimple}">登録（くわしく）</button><button class="chip" data-act="lu-view" data-m="simple" aria-pressed="${!!ui.luSimple}">一覧（名字だけ）</button></div>`;
  if(ui.luSimple)return `<h2>オーダー登録</h2>${sw}${vLineupSimple()}`;
@@ -806,6 +813,7 @@ document.addEventListener('click',e=>{const pt=e.target.closest('[data-pid]');if
  else if(a==='entry-clear'){saveEntry('').then(()=>location.reload())}
  else if(a==='tcol-reset'){ui.colors={};saveUi();render()}
  else if(a==='rinfo')openRunner(+b.dataset.t,+b.dataset.leg);
+ else if(a==='rinfo2')openReserve(+b.dataset.t,+b.dataset.j);
  else if(a==='pb')openPB(+b.dataset.leg);
  else if(a==='pbk')openPB(pbLeg,b.dataset.k);
  else if(a==='pbx')$('#pbdlg').close();
