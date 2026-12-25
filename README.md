@@ -5,7 +5,7 @@
 **▶ アプリを開く：https://akisame010203.github.io/ekiden-sokuho/**
 
 インストールもアカウント登録もいりません。パソコンでもスマホでも、ブラウザで開くだけで使えます。
-公式サイト（https://www.hakone-ekiden.jp/）からエントリーpdfをダウンロードする必要があります．
+公式サイト（https://www.hakone-ekiden.jp) からエントリーpdfをダウンロードする必要があります．
 ## デモ
 
 ### ① はじめかた（エントリー表PDFの読み込み → 練習レース）
