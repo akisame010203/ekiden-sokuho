@@ -180,7 +180,7 @@ const ENTRY=(()=>{try{const e=JSON.parse(ENTRY_SRC);if(Array.isArray(e)&&e.lengt
  ENTRY_FROM=BUILTIN_RUNNERS?'箱根駅伝 2027年':'';return ENTRY_BUILTIN})();
 const FROM_TXT=()=>ENTRY_FROM?ENTRY_FROM+'の選手':'大学名だけ';
 // 大学の略称（知らない大学は「〇〇大」）
-const SHORTN={'青山学院大学':'青学','國學院大學':'國學院','國學院大学':'國學院','国学院大学':'國學院','順天堂大学':'順大','早稲田大学':'早大','中央大学':'中大','駒澤大学':'駒大','駒沢大学':'駒大','城西大学':'城西','創価大学':'創価','帝京大学':'帝京','日本大学':'日大','東洋大学':'東洋','中央学院大学':'中央学院','東海大学':'東海','専修大学':'専大','東京農業大学':'東農大','山梨学院大学':'山梨学院','大東文化大学':'大東大','神奈川大学':'神大','日本体育大学':'日体大','法政大学':'法大','明治大学':'明大','立教大学':'立教','東京国際大学':'東京国際','国士舘大学':'国士舘','拓殖大学':'拓大','上武大学':'上武','駿河台大学':'駿河台','麗澤大学':'麗澤','筑波大学':'筑波','東京大学':'東大','亜細亜大学':'亜大','流通経済大学':'流経大','慶應義塾大学':'慶大','芝浦工業大学':'芝浦工大','育英大学':'育英','平成国際大学':'平成国際','日本薬科大学':'日本薬科','武蔵野学院大学':'武蔵野学院','関東学生連合チーム':'学生連合','関東学生連合':'学生連合','立命館大学':'立命館','京都産業大学':'京産大','関西学院大学':'関学大','関西大学':'関大','大阪経済大学':'大経大','皇學館大学':'皇學館','皇学館大学':'皇學館','中京大学':'中京大','愛知工業大学':'愛工大','名古屋大学':'名大','岐阜経済大学':'岐経大','第一工科大学':'第一工科','日本文理大学':'日本文理','環太平洋大学':'環太平洋','広島経済大学':'広経大','東北大学':'東北大','東北福祉大学':'東北福祉','札幌学院大学':'札幌学院','北海道大学':'北大','信州大学':'信州大','新潟医療福祉大学':'新潟医福','びわこ学院大学':'びわこ学院','日本学連選抜':'学連選抜','東海学連選抜':'東海選抜','北信越学連選抜':'北信越選抜','アイビーリーグ選抜':'アイビー'};
+const SHORTN={'青山学院大学':'青学','國學院大學':'國學院','國學院大学':'國學院','国学院大学':'國學院','順天堂大学':'順大','早稲田大学':'早大','中央大学':'中大','駒澤大学':'駒大','駒沢大学':'駒大','城西大学':'城西','創価大学':'創価','帝京大学':'帝京','日本大学':'日大','東洋大学':'東洋','中央学院大学':'中央学院','東海大学':'東海','専修大学':'専大','東京農業大学':'東農大','山梨学院大学':'山梨学院','大東文化大学':'大東大','神奈川大学':'神大','日本体育大学':'日体大','法政大学':'法大','明治大学':'明大','立教大学':'立教','東京国際大学':'東京国際','国士舘大学':'国士舘','拓殖大学':'拓大','上武大学':'上武','駿河台大学':'駿河台','麗澤大学':'麗澤','筑波大学':'筑波','東京大学':'東大','亜細亜大学':'亜大','流通経済大学':'流経大','慶應義塾大学':'慶大','芝浦工業大学':'芝浦工大','育英大学':'育英','平成国際大学':'平成国際','日本薬科大学':'日本薬科','武蔵野学院大学':'武蔵野学院','関東学生連合チーム':'学生連合','関東学生連合':'学生連合','立命館大学':'立命館','京都産業大学':'京産大','関西学院大学':'関学大','関西大学':'関大','大阪経済大学':'大経大','皇學館大学':'皇學館','皇学館大学':'皇學館','中京大学':'中京大','愛知工業大学':'愛工大','名古屋大学':'名大','岐阜経済大学':'岐経大','第一工科大学':'第一工科','日本文理大学':'日本文理','環太平洋大学':'環太平洋','広島経済大学':'広経大','東北大学':'東北大','東北福祉大学':'東北福祉','札幌学院大学':'札幌学院','北海道大学':'北大','信州大学':'信州大','新潟医療福祉大学':'新潟医福','びわこ学院大学':'びわこ学院','日本学連選抜':'学連選抜','東海学連選抜':'東海選抜','北信越学連選抜':'北信越選抜','アイビーリーグ選抜':'アイビー','東北学連選抜':'東北選抜','中国四国学連選抜':'中四国選抜','九州学連選抜':'九州選抜','金沢学院大学':'金沢学院','北海道学連選抜':'北海道選抜','関西学連選抜':'関西選抜'};
 const shortOf=nm=>SHORTN[nm]||(/連合/.test(nm)?'学生連合':/選抜/.test(nm)?nm.replace(/学連選抜|学生選抜/,'選抜'):nm.replace(/大學$|大学$/,'大'));
 const TEAMS=ENTRY.map((t,i)=>{const no=t.no||i+1;return{...t,no,s:t.s||shortOf(t.name),op:RC.op.test(t.name),runners:t.runners||[]}});
 const TM={};TEAMS.forEach(t=>TM[t.no]=t);
@@ -232,6 +232,7 @@ const tcol=n=>{const s=TM[n]?TM[n].s:'';return (ui.colors&&(ui.colors[s]||(YEAR=
 const tink=n=>{const h=tcol(n).replace('#','');const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]>0.4?'#111111':'#ffffff'};
 const tchip=n=>`<span class="tc" style="background:${tcol(n)}" aria-hidden="true"></span>`;
 const runnerName=r=>r?r.n.replace(/\u3000+/g,' '):'';
+const gy=r=>r&&r.g!==''&&r.g!=null?r.g+'年':'学年—';
 const SLOTNAME={main:'本番',practice:'練習'};
 
 // ---------- 状態 ----------
@@ -335,7 +336,7 @@ function picker(id){const P=points(S),cr=CR;let h='',leg=0;
 const rkTxt=r=>r.rank?r.rank+'位':isOpen(r.team)?'OP':'—';
 const isChanged=(team,leg)=>{const a=S.order0&&S.order0[team],b=S.order[team];if(!a||!b)return false;const x=a[leg-1]??-1,y=b[leg-1]??-1;return x>=0&&x!==y};
 function nameCell(r,leg){const t=TM[r.team],ru=runnerOf(r.team,leg);
- return `<b>${esc(t.s)}</b>${t.op?'<span class="tag o">OP</span>':''}${r.kuriIn?'<span class="tag">繰上</span>':''}${r.mass?'<span class="tag o">一斉</span>':''}${isChanged(r.team,leg)?'<span class="tag o">変更</span>':''}${ru?`<div class="runner">${esc(runnerName(ru))}（${ru.g}年${ru.u?'・'+esc(ru.u.replace('大学','大')):''}）</div>`:''}`}
+ return `<b>${esc(t.s)}</b>${t.op?'<span class="tag o">OP</span>':''}${r.kuriIn?'<span class="tag">繰上</span>':''}${r.mass?'<span class="tag o">一斉</span>':''}${isChanged(r.team,leg)?'<span class="tag o">変更</span>':''}${ru?`<div class="runner">${esc(runnerName(ru))}（${gy(ru)}${ru.u?'・'+esc(ru.u.replace('大学','大')):''}）</div>`:''}`}
 function moveTag(r){if(!r.rank||!r.prev||r.prev===r.rank)return '';return r.prev>r.rank?`<span class="up">▲${r.prev-r.rank}</span>`:`<span class="dn">▼${r.rank-r.prev}</span>`}
 
 function vInput(){const p=curP(),cr=CR,R=cr.res[p.id],P=cr.P,i=P.findIndex(x=>x.id===p.id);
@@ -371,11 +372,11 @@ function vLive(){const cr=CR,P=cr.P,now=nowSec();
  const grip=(x,k)=>`<td class="n"><button class="grip" id="grip-${x.t.no}" data-t="${x.t.no}" aria-label="${esc(x.t.s)}を並べ替え（ドラッグ、または上下の矢印キー）">⠿</button> <span class="rk">${k+1}</span></td>`;
  const body=st.map((x,k)=>{if(x.i<0)return `<tr data-t="${x.t.no}">${grip(x,k)}<td>${tchip(x.t.no)}<b>${esc(x.t.s)}</b></td><td colspan="5" class="muted">まだ通過記録なし</td>${gin(x)}</tr>`;
   const prev=st[k-1],same=prev&&prev.i===x.i&&x.r.t>=prev.r.t;const r=x.r;const ago=now-r.t;const ru=x.p.kind==='goal'?null:runnerOf(x.t.no,legNow(x));
-  return `<tr data-t="${x.t.no}" class="${fr[x.t.no]===1?'lead':''}">${grip(x,k)}<td>${tchip(x.t.no)}<b>${esc(x.t.s)}</b>${x.t.op?'<span class="tag o">OP</span>':''}${r.kuriOut&&x.p.kind==='relay'?'<span class="tag">繰上</span>':''}${ru?`<div class="runner">${esc(runnerName(ru))}（${ru.g}年）</div>`:''}</td><td>${esc(where(x))}<div class="runner">${esc(x.p.leg+'区 '+x.p.name)} ${fmt(r.t)}通過${ago>=0&&ago<10800&&x.p.kind!=='goal'?'・'+fmtL(ago)+'前':''}</div></td><td class="n">${frTxt(x)}</td><td class="n"><span class="rk">${rkTxt(r)}</span> ${moveTag(r)}</td><td class="n">${gap(r.gap)}</td><td class="n">${!k?'先頭':fx&&egap[x.t.no]!=null&&egap[prev.t.no]!=null?'+'+fmtL(Math.max(0,egap[x.t.no]-egap[prev.t.no]))+'<div class="runner">推定</div>':same?'+'+fmtL(r.t-prev.r.t):'<span class="runner">—</span>'}</td>${gin(x)}</tr>`}).join('');
+  return `<tr data-t="${x.t.no}" class="${fr[x.t.no]===1?'lead':''}">${grip(x,k)}<td>${tchip(x.t.no)}<b>${esc(x.t.s)}</b>${x.t.op?'<span class="tag o">OP</span>':''}${r.kuriOut&&x.p.kind==='relay'?'<span class="tag">繰上</span>':''}${ru?`<div class="runner">${esc(runnerName(ru))}（${gy(ru)}）</div>`:''}</td><td>${esc(where(x))}<div class="runner">${esc(x.p.leg+'区 '+x.p.name)} ${fmt(r.t)}通過${ago>=0&&ago<10800&&x.p.kind!=='goal'?'・'+fmtL(ago)+'前':''}</div></td><td class="n">${frTxt(x)}</td><td class="n"><span class="rk">${rkTxt(r)}</span> ${moveTag(r)}</td><td class="n">${gap(r.gap)}</td><td class="n">${!k?'先頭':fx&&egap[x.t.no]!=null&&egap[prev.t.no]!=null?'+'+fmtL(Math.max(0,egap[x.t.no]-egap[prev.t.no]))+'<div class="runner">推定</div>':same?'+'+fmtL(r.t-prev.r.t):'<span class="runner">—</span>'}</td>${gin(x)}</tr>`}).join('');
  let tday=1;try{tday=trackModel().day}catch(e){}const rday=ui.rosterDay&&ui.rosterFor===tday?ui.rosterDay:tday;const RL=LEGS.filter(L=>L.day===rday);
  const curLeg={};try{trackModel().teams.forEach(y=>curLeg[y.t.no]=y.fin?null:y.leg)}catch(e){}
  const rteams=TEAMS.slice().sort((a,b)=>(fr[a.no]??(a.op?50:99))-(fr[b.no]??(b.op?50:99))||a.no-b.no);
- const rosterTbl=list=>`<div class="scroll"><table class="roster${RL.length>5?' many':''}"><thead><tr><th class="n">順位</th><th>${!D2?'大学':rday===1?'往路':'復路'}</th>${RL.map(L=>`<th title="${L.n}区（${esc(L.sh||'')}まで）">${L.n}区${RL.length>5?'<br>':' '}<button class="btn pbb" data-act="pb" data-leg="${L.n}" aria-haspopup="dialog" aria-label="${L.n}区の選手を自己ベスト順に見る">${RL.length>5?'PB':'PB順'}</button></th>`).join('')}</tr></thead><tbody>${list.map(tm=>`<tr><td class="n">${fr[tm.no]?fr[tm.no]+'位':tm.op?'OP':'—'}</td><th scope="row">${tchip(tm.no)}${esc(tm.s)}</th>${RL.map(L=>{const ru=runnerOf(tm.no,L.n);const now=curLeg[tm.no]===L.n&&rday===tday;return `<td class="${now?'now':''}">${ru?(()=>{const ch=isChanged(tm.no,L.n);return `<button class="rn${ch?' chg':''}" data-act="rinfo" data-t="${tm.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(ru))}（${ru.g}年）${ch?'・当日変更':''}">${esc(surname(ru))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`})():'<span class="runner">未定</span>'}${now?'<span class="sr">（走行中）</span>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const rosterTbl=list=>`<div class="scroll"><table class="roster${RL.length>5?' many':''}"><thead><tr><th class="n">順位</th><th>${!D2?'大学':rday===1?'往路':'復路'}</th>${RL.map(L=>`<th title="${L.n}区（${esc(L.sh||'')}まで）">${L.n}区${RL.length>5?'<br>':' '}<button class="btn pbb" data-act="pb" data-leg="${L.n}" aria-haspopup="dialog" aria-label="${L.n}区の選手を自己ベスト順に見る">${RL.length>5?'PB':'PB順'}</button></th>`).join('')}</tr></thead><tbody>${list.map(tm=>`<tr><td class="n">${fr[tm.no]?fr[tm.no]+'位':tm.op?'OP':'—'}</td><th scope="row">${tchip(tm.no)}${esc(tm.s)}</th>${RL.map(L=>{const ru=runnerOf(tm.no,L.n);const now=curLeg[tm.no]===L.n&&rday===tday;return `<td class="${now?'now':''}">${ru?(()=>{const ch=isChanged(tm.no,L.n);return `<button class="rn${ch?' chg':''}" data-act="rinfo" data-t="${tm.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(ru))}（${gy(ru)}）${ch?'・当日変更':''}">${esc(surname(ru))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`})():'<span class="runner">未定</span>'}${now?'<span class="sr">（走行中）</span>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
  const half=Math.ceil(rteams.length/2);const roster=`<h3 class="sr">${!D2?'':rday===1?'往路':'復路'}の選手一覧</h3><div class="roster2">${[rteams.slice(0,half),rteams.slice(half)].map(list=>rosterTbl(list)).join('')}</div>`;
  return `<div class="livehead"><h2 class="sr">現在の順番</h2><div class="bar"><button class="chip" data-act="trk" data-m="near" aria-pressed="${!ui.trackAll}">先頭〜最後尾</button><button class="chip" data-act="trk" data-m="all" aria-pressed="${!!ui.trackAll}">コース全体</button><span class="vsep" aria-hidden="true"></span>${D2?`<span class="muted">選手</span><button class="chip" data-act="rday" data-d="1" aria-pressed="${rday===1}">往路</button><button class="chip" data-act="rday" data-d="2" aria-pressed="${rday===2}">復路</button>`:''}<button class="chip" data-act="howto" aria-expanded="${!!ui.howto}">図の見方</button><button class="chip" data-act="inopen" title="通過入力を別のウィンドウで開きます（OBS のウィンドウキャプチャに映りません）">通過入力</button><button class="chip" data-act="popord" title="下の表（大学の順番）を別の画面で開きます">順番を別画面で</button><span class="vsep" aria-hidden="true"></span><span class="muted">図</span>${[['s','小'],['m','標準'],['l','大']].map(([v,t])=>`<button class="chip" data-act="fsz" data-v="${v}" aria-pressed="${(ui.fsz||'m')===v}">${t}</button>`).join('')}<span class="muted">表の文字</span>${[['auto','自動'],['l','大'],['xl','特大']].map(([v,t])=>`<button class="chip" data-act="rsz" data-v="${v}" aria-pressed="${(ui.rsz||'auto')===v}">${t}</button>`).join('')}<span class="vsep" aria-hidden="true"></span><button class="chip" data-act="shift" data-s="-30" title="全大学の位置を30秒ぶん後ろへずらします（順番は変わりません）">◀ 30秒戻す</button><button class="chip" data-act="shift" data-s="30" title="全大学の位置を30秒ぶん前へずらします（順番は変わりません）">30秒進める ▶</button></div></div>
  <div class="track" id="track" role="group" aria-label="各大学の推定位置を四角で示したコース図。四角をクリックすると選手を表示、左右にドラッグすると順番を入れ替えられます"></div><div class="card pick" id="trackpick" hidden aria-live="polite"></div>
@@ -474,11 +475,11 @@ const laneMem={};let pickT=null;
 function drawPick(m){const el=$('#trackpick');if(!el)return;const x=pickT!=null&&m.teams.find(y=>y.t.no===pickT);if(!x){el.hidden=true;el.innerHTML='';return}el.hidden=false;
  const t=x.t,ru=x.leg?runnerOf(t.no,x.leg):null,pbL=r=>[r.pb5&&'5000m '+r.pb5,r.pb10&&'10000m '+r.pb10,r.pbh&&'ハーフ '+r.pbh].filter(Boolean).join('　'),pbB=r=>[['5000m',r.pb5],['10000m',r.pb10],['ハーフ',r.pbh]].filter(a=>a[1]).map(([k,v])=>`<span class="pbx"><small>${k}</small><b>${esc(v)}</b></span>`).join('');
  const lastTxt=x.last?`${x.last.p.leg}区 ${esc(x.last.p.name)} ${fmt(x.last.r.t)}通過`:'まだ通過記録なし';
- const legLi=L=>{const r=runnerOf(t.no,L.n);return `<li class="${L.n===x.leg&&!x.fin?'now':''}"><span class="lg">${L.n}区</span><span class="nm">${r?esc(runnerName(r))+`<span class="runner">（${r.g}年）</span>`:'<span class="runner">未定</span>'}${isChanged(t.no,L.n)?'<span class="tag">変更</span>':''}</span>${r?`<span class="lpb">${[['5000',r.pb5],['10000',r.pb10],['ハーフ',r.pbh]].map(([k,v])=>`<span class="lp"><small>${k}</small>${v?esc(v):'—'}</span>`).join('')}</span>`:''}</li>`};
+ const legLi=L=>{const r=runnerOf(t.no,L.n);return `<li class="${L.n===x.leg&&!x.fin?'now':''}"><span class="lg">${L.n}区</span><span class="nm">${r?esc(runnerName(r))+`<span class="runner">（${gy(r)}）</span>`:'<span class="runner">未定</span>'}${isChanged(t.no,L.n)?'<span class="tag">変更</span>':''}</span>${r?`<span class="lpb">${[['5000',r.pb5],['10000',r.pb10],['ハーフ',r.pbh]].map(([k,v])=>`<span class="lp"><small>${k}</small>${v?esc(v):'—'}</span>`).join('')}</span>`:''}</li>`};
  const half=Math.ceil(LEGS.length/2),cols=D2?[LEGS.filter(L=>L.n<D2),LEGS.filter(L=>L.n>=D2)]:[LEGS.slice(0,half),LEGS.slice(half)];
  const legs=cols.filter(c=>c.length).map(c=>`<ol class="plegs">${c.map(legLi).join('')}</ol>`).join('');
  const html=`<div class="ph"><b>${esc(t.s)}</b>${t.op?'<span class="tag o">OP</span>':''}<span class="muted">${x.fin?'ゴール・':x.rank?'総合 '+x.rank+'位・':''}${lastTxt}</span><button class="btn" data-act="pick-x">閉じる</button></div>
- ${x.fin?'<p>ゴールしました。</p>':ru?`<div class="pr"><span class="muted">${x.leg}区を走行中</span><div class="prow"><div class="pn">${esc(runnerName(ru))}<span class="runner">（${ru.g}年）</span>${ru.c?'<span class="tag o">主将</span>':''}${isChanged(t.no,x.leg)?'<span class="tag">変更</span>':''}</div><div class="pbs">${pbB(ru)||'<span class="muted">自己ベストの記録なし</span>'}</div></div></div>`:`<p class="muted">${x.leg}区の走者が未登録です（オーダー登録タブで入力できます）。</p>`}
+ ${x.fin?'<p>ゴールしました。</p>':ru?`<div class="pr"><span class="muted">${x.leg}区を走行中</span><div class="prow"><div class="pn">${esc(runnerName(ru))}<span class="runner">（${gy(ru)}）</span>${ru.c?'<span class="tag o">主将</span>':''}${isChanged(t.no,x.leg)?'<span class="tag">変更</span>':''}</div><div class="pbs">${pbB(ru)||'<span class="muted">自己ベストの記録なし</span>'}</div></div></div>`:`<p class="muted">${x.leg}区の走者が未登録です（オーダー登録タブで入力できます）。</p>`}
  <div class="plegs2">${legs}</div>`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}
 // 手で並べ替えた順番・置いた位置を反映した推定位置
 function livePos(){const m=trackModel();
@@ -506,7 +507,7 @@ function openPB(leg,key){pbLeg=leg;pbKey=key||pbKey;const L=LEGS[leg-1];
  const none=TEAMS.filter(tm=>!runnerOf(tm.no,leg)).map(tm=>tm.s);let n=0;
  $('#pbbody').innerHTML=`<div class="pbh"><h2 id="pbttl">${leg}区（${esc(L.sh||L.to||'')}まで ${L.km}km）自己ベスト順</h2><button class="btn" data-act="pbx">閉じる</button></div>
  <div class="bar">${PBK.map(([k,lb])=>`<button class="chip" data-act="pbk" data-k="${k}" aria-pressed="${k===pbKey}">${lb}</button>`).join('')}</div>
- <div class="scroll"><table><thead><tr><th class="n">順</th><th>選手</th><th>大学</th>${PBK.map(([k,lb])=>`<th class="n${k===pbKey?' cur':''}">${lb}</th>`).join('')}</tr></thead><tbody>${list.map(x=>`<tr><td class="n">${x.v!=null?++n:'—'}</td><td><b>${esc(runnerName(x.ru))}</b><span class="runner">（${x.ru.g}年）</span>${isChanged(x.tm.no,leg)?'<span class="tag">変更</span>':''}</td><td>${esc(x.tm.s)}${x.tm.op?'<span class="tag o">OP</span>':''}</td>${PBK.map(([k])=>`<td class="n${k===pbKey?' cur':''}">${esc(x.ru[k]||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="scroll"><table><thead><tr><th class="n">順</th><th>選手</th><th>大学</th>${PBK.map(([k,lb])=>`<th class="n${k===pbKey?' cur':''}">${lb}</th>`).join('')}</tr></thead><tbody>${list.map(x=>`<tr><td class="n">${x.v!=null?++n:'—'}</td><td><b>${esc(runnerName(x.ru))}</b><span class="runner">（${gy(x.ru)}）</span>${isChanged(x.tm.no,leg)?'<span class="tag">変更</span>':''}</td><td>${esc(x.tm.s)}${x.tm.op?'<span class="tag o">OP</span>':''}</td>${PBK.map(([k])=>`<td class="n${k===pbKey?' cur':''}">${esc(x.ru[k]||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  ${none.length?`<p class="muted">${leg}区の走者が未登録: ${none.map(esc).join('、')}（オーダー登録タブで入力できます）</p>`:''}<p class="muted">記録がない選手は下に並びます。</p>`;
  const d=$('#pbdlg');if(!d.open)d.showModal()}
 // 選手1人の自己ベストと、その区の走者の中で何番目か
@@ -514,7 +515,7 @@ function openRunner(team,leg){const ru=runnerOf(team,leg);if(!ru)return;const tm
  const all=TEAMS.map(x=>runnerOf(x.no,leg)).filter(Boolean);
  const rows=PBK.map(([k,lb])=>{const v=pbSec(ru[k]);const vs=all.map(r=>pbSec(r[k])).filter(x=>x!=null);const rk=v==null?null:1+vs.filter(x=>x<v).length;
   return `<tr><th scope="row">${lb}</th><td class="n"><b>${esc(ru[k]||'—')}</b></td><td class="n">${rk?`<b>${rk}番目</b><span class="runner"> / ${vs.length}人</span>`:'—'}</td></tr>`}).join('');
- $('#pbbody').innerHTML=`<div class="pbh"><h2 id="pbttl">${tchip(team)}${esc(runnerName(ru))}<span class="runner">（${ru.g}年）</span></h2><button class="btn" data-act="pbx">閉じる</button></div>
+ $('#pbbody').innerHTML=`<div class="pbh"><h2 id="pbttl">${tchip(team)}${esc(runnerName(ru))}<span class="runner">（${gy(ru)}）</span></h2><button class="btn" data-act="pbx">閉じる</button></div>
  <p>${esc(tm.s)}・${leg}区（${esc(L.sh||L.to||'')}まで ${L.km}km）${ru.c?'<span class="tag o">主将</span>':''}${isChanged(team,leg)?'<span class="tag">変更</span>':''}</p>
  <table><thead><tr><th>種目</th><th class="n">自己ベスト</th><th class="n">${leg}区の走者の中で</th></tr></thead><tbody>${rows}</tbody></table>
  <div class="bar" style="margin:12px 0 0"><button class="btn" data-act="pb" data-leg="${leg}">${leg}区の自己ベスト順一覧を見る</button></div>
@@ -575,16 +576,16 @@ function vLineupSimple(){
  const head=LEGS.map(L=>`<th>${L.n}区</th>`).join('');
  const rows=TEAMS.map(t=>{const o=S.order[t.no]||[];const used=new Set(o.filter(i=>i>=0));
   const cells=LEGS.map(L=>{const i=o[L.n-1]??-1;const r=i>=0?t.runners[i]:null;const ch=r&&isChanged(t.no,L.n);
-   return `<td${ch?' class="chg"':''}>${r?`<button class="rn" data-act="rinfo" data-t="${t.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(r))}（${r.g}年）${ch?'・当日変更':''}">${esc(surname(r))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`:'<span class="runner">—</span>'}</td>`}).join('');
+   return `<td${ch?' class="chg"':''}>${r?`<button class="rn" data-act="rinfo" data-t="${t.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(r))}（${gy(r)}）${ch?'・当日変更':''}">${esc(surname(r))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`:'<span class="runner">—</span>'}</td>`}).join('');
   const res=used.size?t.runners.map((r,j)=>({r,j})).filter(x=>!used.has(x.j)):[];
   const outLeg=j=>{const a=S.order0&&S.order0[t.no];if(!a)return 0;const k=a.indexOf(j);return k>=0?k+1:0};
-  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(x=>{const ol=outLeg(x.j);return `<button class="rn${ol?' out':''}" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${x.r.g}年）${ol?`・当日変更で外れた（元 ${ol}区）`:''}">${esc(surname(x.r))}${ol?`<span class="sr">（当日変更で外れた・元${ol}区）</span>`:''}</button>`}).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}</td></tr>`}).join('');
+  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(x=>{const ol=outLeg(x.j);return `<button class="rn${ol?' out':''}" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${gy(x.r)}）${ol?`・当日変更で外れた（元 ${ol}区）`:''}">${esc(surname(x.r))}${ol?`<span class="sr">（当日変更で外れた・元${ol}区）</span>`:''}</button>`}).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}</td></tr>`}).join('');
  return `<div class="scroll"><table class="lus"><thead><tr><th>大学</th>${head}<th>補欠</th></tr></thead><tbody>${rows}</tbody></table></div>
  <p class="muted">名字を押すと、フルネーム・学年・自己ベストが出ます。オレンジの枠＝当日変更で入った選手、補欠の<span class="outk">オレンジの名字</span>＝当日変更で外れた選手。補欠は、エントリーのうち1〜${LEGS.length}区に入っていない選手です。</p>`}
 // 補欠の選手1人の情報
 function openReserve(team,j){const tm=TM[team],ru=tm&&tm.runners[j];if(!ru)return;
  const rows=PBK.map(([k,lb])=>`<tr><th scope="row">${lb}</th><td class="n"><b>${esc(ru[k]||'—')}</b></td></tr>`).join('');
- $('#pbbody').innerHTML=`<div class="pbh"><h2 id="pbttl">${tchip(team)}${esc(runnerName(ru))}<span class="runner">（${ru.g}年）</span></h2><button class="btn" data-act="pbx">閉じる</button></div>
+ $('#pbbody').innerHTML=`<div class="pbh"><h2 id="pbttl">${tchip(team)}${esc(runnerName(ru))}<span class="runner">（${gy(ru)}）</span></h2><button class="btn" data-act="pbx">閉じる</button></div>
  <p>${esc(tm.s)}・補欠${(()=>{const a=S.order0&&S.order0[team];const k=a?a.indexOf(j):-1;return k>=0?`<span class="tag">当日変更で外れた（元 ${k+1}区）</span>`:''})()}${ru.c?'<span class="tag o">主将</span>':''}</p>
  <table><thead><tr><th>種目</th><th class="n">自己ベスト</th></tr></thead><tbody>${rows}</tbody></table>`;
  const d=$('#pbdlg');if(!d.open)d.showModal()}
@@ -610,7 +611,7 @@ function vLineup(){const o0=S.order0||null;
  <div class="scroll"><table class="lu"><thead><tr><th class="name">大学</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`}
 
 function vOrder(){const t=TM[ui.team];const chips=TEAMS.map(x=>`<button class="chip" data-act="team" data-t="${x.no}" aria-pressed="${x.no===ui.team}">${esc(x.s)}</button>`).join('');
- const opt=i=>`<option value="-1">—（未定）</option>`+t.runners.map((r,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(runnerName(r))}（${r.g}年）${r.pb10?' 10000m '+r.pb10:''}${r.pbh?' ハーフ '+r.pbh:''}</option>`).join('');
+ const opt=i=>`<option value="-1">—（未定）</option>`+t.runners.map((r,j)=>`<option value="${j}"${j===i?' selected':''}>${esc(runnerName(r))}（${gy(r)}）${r.pb10?' 10000m '+r.pb10:''}${r.pbh?' ハーフ '+r.pbh:''}</option>`).join('');
  const legs=LEGS.map(L=>{const i=S.order[t.no]&&S.order[t.no][L.n-1];return `<label class="f">${L.n}区（${L.km}km → ${esc(L.sh)}）<select id="ord-${L.n}" data-act="ord" data-l="${L.n}">${opt(i==null?-1:i)}</select></label>`}).join('');
  const used={};LEGS.forEach(L=>{const i=S.order[t.no]&&S.order[t.no][L.n-1];if(i!=null&&i>=0)used[i]=L.n});
  const roster=t.runners.map((r,j)=>`<tr><td>${esc(runnerName(r))}${r.c?'<span class="tag o">主将</span>':''}${r.u?`<div class="runner">${esc(r.u)}</div>`:''}</td><td class="n">${r.g}</td><td class="n">${r.pb5||''}</td><td class="n">${r.pb10||''}</td><td class="n">${r.pbh||''}</td><td class="n">${used[j]?used[j]+'区':''}</td></tr>`).join('');
@@ -707,14 +708,18 @@ function hakonePdf(pages){
    runners.push(r)}
   if(runners.length)teams.push({no:teams.length+1,name,avg10:avg,runners})}
  return teams.length?teams:null}
-// 全日本大学駅伝の「チームエントリー選手一覧」PDF（1ページに5校×2段・選手名と学年だけ）
+// 全日本大学駅伝の「チームエントリー選手一覧」PDF・出雲駅伝の「チームエントリー一覧」PDF（大学ごとの枠に選手名と学年だけ）
 function zenPdf(pages){
  const fix=s=>s.replace(/[\u2E80-\u2FDF\uF900-\uFAFF]/g,c=>c.normalize('NFKC'));
  const HEAD=/^([0-9０-９]{1,2})\s*(\S+?(?:大学|大學|選抜|チーム))\s*(?:[（(][^）)]*[）)])?$/;
- const teams=[];
+ const teams=[];zenPdf.kind='zennihon';zenPdf.ed=0;
  for(const pg of pages){
   const it=pg.items.map(i=>({s:fix(String(i.s||'')).trim(),x:i.x,y:i.y,w:i.w||0})).filter(i=>i.s);
   const heads=[];for(const i of it){const mm=i.s.replace(/\s+/g,'').match(HEAD);if(mm)heads.push({no:+mm[1].normalize('NFKC'),name:mm[2],x:i.x,y:i.y})}
+  // 出雲：「No．1」と大学名が別々の文字列
+  for(const i of it){const mn=i.s.normalize('NFKC').replace(/\s+/g,'').match(/^No\.?(\d{1,2})$/i);if(!mn)continue;const nm=it.filter(a=>Math.abs(a.y-i.y)<3&&a.x>i.x&&a.x-i.x<150&&/(大学|大學|選抜|チーム)$/.test(a.s.replace(/\s+/g,''))).sort((a,b)=>a.x-b.x)[0];if(nm)heads.push({no:+mn[1],name:nm.s.replace(/\s+/g,''),x:nm.x,y:nm.y})}
+  if(it.some(i=>/出雲/.test(i.s)))zenPdf.kind='izumo';
+  for(const i of it){const me=i.s.normalize('NFKC').match(/第\s*(\d{1,3})\s*回/);if(me&&!zenPdf.ed)zenPdf.ed=+me[1]}
   if(!heads.length)continue;
   const nh=it.filter(i=>i.s==='選手名'),gh=it.filter(i=>i.s==='学年');if(!nh.length||!gh.length)continue;
   // 見出しの段（y）ごとに、ブロック（選手名・学年の列）を左から並べる
@@ -728,7 +733,7 @@ function zenPdf(pages){
    const cs=it.filter(i=>i.y<b.ny-3&&i.y>b.bot&&i.x>=b.lo&&i.x<b.hi&&!HEAD.test(i.s.replace(/\s+/g,''))&&i.s!=='選手名'&&i.s!=='学年');
    const lines=[];cs.sort((a,c)=>c.y-a.y||a.x-c.x).forEach(i=>{const L=lines[lines.length-1];if(L&&Math.abs(L.y-i.y)<3)L.a.push(i);else lines.push({y:i.y,a:[i]})});
    for(const L of lines){L.a.sort((p,q)=>p.x-q.x);let n='',p=null,g='';
-    for(const i of L.a){const t=i.s.normalize('NFKC');if(Math.abs(i.x-b.gx)<14&&/^(M|D)?\d年?$/i.test(t.replace(/\s/g,''))){g=t.replace(/[\s年]/g,'').toUpperCase();continue}
+    for(const i of L.a){const t=i.s.normalize('NFKC');if(Math.abs(i.x-b.gx)<14&&/^((M|D)?\d年?|[-－ー—―])$/i.test(t.replace(/\s/g,''))){g=/\d/.test(t)?t.replace(/[\s年]/g,'').toUpperCase():'';continue}
      if(p)n+=(i.x-(p.x+p.w)>2.5?' ':'');n+=i.s;p=i}
     n=n.normalize('NFKC').trim().replace(/\s+/g,'\u3000');if(!n||/^※/.test(n))continue;
     b.runners.push({n,k:'',g:/^\d$/.test(g)?+g:g,pb5:'',pb10:'',pbh:''})}
@@ -762,7 +767,7 @@ async function handlePdf(file){if(!file)return;if(!/pdf$/i.test(file.type)&&!/\.
   for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();pages.push({items:tc.items.map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width}))});texts.push(pdfLines(tc.items));entSay(`PDFを読み込み中…（${p}/${pdf.numPages}ページ）`)}
   ENT_TXT=texts.join('\n');ENT_BUSY=false;
   const hk0=hakonePdf(pages),zn=hk0?null:zenPdf(pages),hk=hk0||zn||hakoneText(ENT_TXT);
-  if(hk){PEND=fixNames(hk);ENT_MSG=(zn?`全日本大学駅伝のチームエントリー選手一覧（${pages.length}ページ）から読み取りました。この表には自己ベストの記録がないため、記録は空欄です。`+(RACE!=='zennihon'?'【注意】いまの大会は'+RC.name+'です。全日本大学駅伝のエントリーにするときは、上の「大会」を全日本大学駅伝に切り替えてから読み込み直してください。':''):`エントリー表のPDF（${pages.length}ページ）から読み取りました。`)+'下の結果を確かめてください。'}
+  if(hk){PEND=fixNames(hk);ENT_MSG=(zn?(()=>{const k=zenPdf.kind,nm=RACES[k].name;return `${nm}のチームエントリー一覧（${pages.length}ページ）から読み取りました。この表には自己ベストの記録がないため、記録は空欄です。`+(RACE!==k?'【注意】いまの大会は'+RC.name+'です。'+nm+'のエントリーにするときは、上の「大会」を'+nm+'に切り替えてから読み込み直してください。':zenPdf.ed&&RC.ed(YEAR)!==zenPdf.ed?`【注意】この表は第${zenPdf.ed}回（${YEAR-RC.ed(YEAR)+zenPdf.ed}年）のものですが、いまは第${RC.ed(YEAR)}回（${YEAR}年）が選ばれています。上の「年」を合わせてから読み込み直してください。`:'')})():`エントリー表のPDF（${pages.length}ページ）から読み取りました。`)+'下の結果を確かめてください。'}
   else if(ENT_TXT.replace(/\s/g,'').length<40)ENT_MSG='このPDFからは文字を取り出せませんでした（画像のPDFのようです）。';
   else{const r=parseEntry(ENT_TXT);const w=hakonePdf.why||{};const dg=`（診断：${w.pages}ページ・文字${w.chars}・見出し${w.head}・列${w.cols}・大学名${w.name}）`;if(r.ok){PEND=fixNames(r.teams);ENT_MSG=`PDF（${pages.length}ページ）の文字から読み取りました。表の形式が違うため崩れていることがあります。下の結果を確かめてください。`+dg}else ENT_MSG=r.err+dg}
  }catch(e){ENT_BUSY=false;ENT_MSG='読み込めませんでした：'+(e&&e.message||e);console.error(e)}
@@ -771,7 +776,7 @@ document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('
 document.addEventListener('drop',e=>{if(!(e.target.closest&&e.target.closest('#entdrop')))return;e.preventDefault();const fl=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(fl)handlePdf(fl)});
 document.addEventListener('input',e=>{if(e.target.id==='entimp')ENT_TXT=e.target.value});
 // ---------- 年の切り替えとエントリー読み込み ----------
-function yearCard(){const sy=seasonYear();const ys=[];for(let y=Math.min(BASEY,YEAR);y<=Math.max(sy+2,YEAR);y++)ys.push(y);
+function yearCard(){const sy=seasonYear();const ys=[];for(let y=Math.min(RACE==='hakone'?BASEY:BASEY-1,YEAR);y<=Math.max(sy+2,YEAR);y++)ys.push(y);
  const nR=TEAMS.reduce((a,t)=>a+t.runners.length,0);const own=!!ENTRY_SRC;
  const src=ENTRY_MISSING?`<p class="dn"><b>${RC.name} ${YEAR}年のエントリーはまだ登録されていません。</b>いまは${FROM_TXT()}を仮に表示しています。下に${YEAR}年のエントリーを貼り付けて読み込んでください。</p>`:`<p class="muted">${RC.name} ${YEAR}年のエントリー：${TEAMS.length}校・${nR}人（${own?'読み込んだデータ':'アプリに組み込みのデータ'}）</p>`;
  return `<div class="card"><h3 style="margin-top:0">大会と年</h3>
@@ -779,7 +784,7 @@ function yearCard(){const sy=seasonYear();const ys=[];for(let y=Math.min(BASEY,Y
  <p class="muted">大会と年ごとに、エントリー・オーダー・通過記録（本番と練習）を別々に保存します。切り替えると画面を読み込み直します。ほかの大会や前の年の記録は消えません。</p>
  ${src}
  <details id="entdrop"${ENTRY_MISSING||PEND||ENT_MSG||ENT_TXT?' open':''}><summary>${YEAR}年のエントリーを読み込む</summary>
- <p class="muted">チームエントリー表の文字をそのまま貼り付けてください。大学名だけの行で大学が切り替わり、選手の行から「氏名・学年・5000m・10000m・ハーフの記録」を読み取ります。<br>箱根駅伝公式サイトのチームエントリー表PDFと、全日本大学駅伝のチームエントリー選手一覧PDFはそのまま読み取れます（全日本の表は選手名と学年だけです）。ほかのPDFは中の文字を取り出して読み取ります。文字の形式で貼り付けるときの例）<br>青山学院大学<br>駅伝 太郎　4年　13:45.00　28:30.00　1:02:30<br>主将の行に「主将」か「◎」があれば主将として扱います。区切りは空白・タブ・カンマのどれでも構いません。<br>出場校数は貼り付けた大学の数になります。選手がまだ分からないときは、大学名だけを1行ずつ貼り付ければ出場校だけ先に登録できます（あとで選手入りのエントリーを読み込み直せます）。</p>
+ <p class="muted">チームエントリー表の文字をそのまま貼り付けてください。大学名だけの行で大学が切り替わり、選手の行から「氏名・学年・5000m・10000m・ハーフの記録」を読み取ります。<br>箱根駅伝公式サイトのチームエントリー表PDFと、全日本大学駅伝・出雲駅伝のチームエントリー一覧PDFはそのまま読み取れます（全日本・出雲の表は選手名と学年だけです）。ほかのPDFは中の文字を取り出して読み取ります。文字の形式で貼り付けるときの例）<br>青山学院大学<br>駅伝 太郎　4年　13:45.00　28:30.00　1:02:30<br>主将の行に「主将」か「◎」があれば主将として扱います。区切りは空白・タブ・カンマのどれでも構いません。<br>出場校数は貼り付けた大学の数になります。選手がまだ分からないときは、大学名だけを1行ずつ貼り付ければ出場校だけ先に登録できます（あとで選手入りのエントリーを読み込み直せます）。</p>
  <div class="bar"><label class="btn pri" for="entpdf">PDFを選ぶ</label><input type="file" id="entpdf" data-act="entpdf" accept="application/pdf,.pdf" class="sr"><span class="muted">チームエントリー表のPDFを選ぶか、ここにドロップしてください。文字を下に貼り付けても読み込めます。</span></div>
  <textarea id="entimp" placeholder="ここにエントリーを貼り付け（PDFを選ぶと、取り出した文字がここに入ります）">${esc(ENT_TXT)}</textarea>
  <div class="bar" style="margin-top:8px"><button class="btn" data-act="entry-imp"${ENT_BUSY?' disabled':''}>貼り付けた文字を読み取る</button>${own?`<button class="btn" data-act="entry-clear">読み込んだエントリーを消す</button>`:''}<span class="muted" id="entmsg" aria-live="polite">${esc(ENT_MSG)}</span></div>
