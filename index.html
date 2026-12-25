@@ -576,16 +576,16 @@ function parseLineup(text){const out={},found={};let team=null,ptr=1,skip=false,
   for(const x of h){let leg=null;for(const m of marks)if(m.i<x.k)leg=m.n;if(leg==null)leg=ptr;put(team,leg,x.j);ptr=Math.max(ptr,leg+1)}
  }
  return{out,found}}
-function vLineupSimple(){
+function vLineupSimple(){const oc=RACE!=='hakone'||TEAMS.some(t=>((S.outR||{})[t.no]||[]).length);
  const head=LEGS.map(L=>`<th>${L.n}区</th>`).join('');
  const rows=TEAMS.map(t=>{const o=S.order[t.no]||[];const used=new Set(o.filter(i=>i>=0));
   const cells=LEGS.map(L=>{const i=o[L.n-1]??-1;const r=i>=0?t.runners[i]:null;const ch=r&&isChanged(t.no,L.n);
    return `<td${ch?' class="chg"':''}>${r?`<button class="rn" data-act="rinfo" data-t="${t.no}" data-leg="${L.n}" aria-haspopup="dialog" title="${esc(runnerName(r))}（${gy(r)}）${ch?'・当日変更':''}">${esc(surname(r))}${ch?'<span class="sr">（当日変更）</span>':''}</button>`:'<span class="runner">—</span>'}</td>`}).join('');
   const res=used.size?t.runners.map((r,j)=>({r,j})).filter(x=>!used.has(x.j)&&!isOutR(t.no,x.j)):[];const outs=t.runners.map((r,j)=>({r,j})).filter(x=>!used.has(x.j)&&isOutR(t.no,x.j));
   const outLeg=j=>{const a=S.order0&&S.order0[t.no];if(!a)return 0;const k=a.indexOf(j);return k>=0?k+1:0};
-  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(x=>{const ol=outLeg(x.j);return `<button class="rn${ol?' out':''}" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${gy(x.r)}）${ol?`・当日変更で外れた（元 ${ol}区）`:''}">${esc(surname(x.r))}${ol?`<span class="sr">（当日変更で外れた・元${ol}区）</span>`:''}</button>`}).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}${outs.length?`<div class="runner">区間エントリー外：${outs.map(x=>`<button class="rn xo" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${gy(x.r)}）・区間エントリー外">${esc(surname(x.r))}<span class="sr">（区間エントリー外）</span></button>`).join('<span aria-hidden="true">・</span>')}</div>`:''}</td></tr>`}).join('');
- return `<div class="scroll"><table class="lus"><thead><tr><th>大学</th>${head}<th>補欠</th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="muted">名字を押すと、フルネーム・学年・自己ベストが出ます。オレンジの枠＝当日変更で入った選手、補欠の<span class="outk">オレンジの名字</span>＝当日変更で外れた選手。補欠は、エントリーのうち1〜${LEGS.length}区に入っていない選手です。出雲駅伝・全日本大学駅伝のように区間エントリーで人数が減るときは、補欠の名字を押して「区間エントリー外にする」を選ぶと、補欠の欄から外せます（打ち消し線の名字で下に残り、押すと元に戻せます）。</p>`}
+  return `<tr><th scope="row">${tchip(t.no)}${esc(t.s)}</th>${cells}<td class="res">${used.size?(res.length?res.map(x=>{const ol=outLeg(x.j);return `<button class="rn${ol?' out':''}" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${gy(x.r)}）${ol?`・当日変更で外れた（元 ${ol}区）`:''}">${esc(surname(x.r))}${ol?`<span class="sr">（当日変更で外れた・元${ol}区）</span>`:''}</button>`}).join('<span aria-hidden="true">・</span>'):'<span class="runner">なし</span>'):'<span class="runner">未登録</span>'}${oc?`</td><td class="res xo">${outs.length?`${outs.map(x=>`<button class="rn" data-act="rinfo2" data-t="${t.no}" data-j="${x.j}" aria-haspopup="dialog" title="${esc(runnerName(x.r))}（${gy(x.r)}）・区間エントリー外">${esc(surname(x.r))}<span class="sr">（区間エントリー外）</span></button>`).join('<span aria-hidden="true">・</span>')}`:'<span class="runner">—</span>'}`:''}</td></tr>`}).join('');
+ return `<div class="scroll"><table class="lus"><thead><tr><th>大学</th>${head}<th>補欠</th>${oc?'<th>区間エントリー外</th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="muted">名字を押すと、フルネーム・学年・自己ベストが出ます。オレンジの枠＝当日変更で入った選手、補欠の<span class="outk">オレンジの名字</span>＝当日変更で外れた選手。補欠は、エントリーのうち1〜${LEGS.length}区に入っていない選手です。出雲駅伝・全日本大学駅伝のように区間エントリーで人数が減るときは、補欠の名字を押して「区間エントリー外にする」を選ぶと、補欠の欄から外せます（右の「区間エントリー外」の列に移ります。名字を押すと元に戻せます）。</p>`}
 // 補欠の選手1人の情報
 function openReserve(team,j){const tm=TM[team],ru=tm&&tm.runners[j];if(!ru)return;
  const rows=PBK.map(([k,lb])=>`<tr><th scope="row">${lb}</th><td class="n"><b>${esc(ru[k]||'—')}</b></td></tr>`).join('');
