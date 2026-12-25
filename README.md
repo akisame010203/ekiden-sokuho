@@ -28,8 +28,12 @@
 
 ![本番の日](demo-5-raceday.gif)
 
-> デモの画面は「練習」で作った架空のレースです。実際の順位やタイムではありません。
-> 同じ内容の動画（MP4）もあります：[①](demo-1-start.mp4)・[②](demo-2-record.mp4)・[③](demo-3-drag-gap.mp4)・[④](demo-4-add.mp4)・[⑤](demo-5-raceday.mp4)
+### ⑥ コース図の大学をドラッグして並べ替える（出雲駅伝）
+
+![コース図のドラッグ](demo-6-drag-live.gif)
+
+> デモの画面は「練習」で作った架空のレースです。実際の順位やタイムではありません（⑥の選手名も架空です）。
+> 同じ内容の動画（MP4）もあります：[①](demo-1-start.mp4)・[②](demo-2-record.mp4)・[③](demo-3-drag-gap.mp4)・[④](demo-4-add.mp4)・[⑤](demo-5-raceday.mp4)・[⑥](demo-6-drag-live.mp4)
 
 ## できること
 
