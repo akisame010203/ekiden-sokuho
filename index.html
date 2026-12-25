@@ -528,7 +528,7 @@ function drawTrack(){const el=$('#track');if(!el)return;const m=livePos(),W=el.c
  {let c=0;order.forEach(x=>{x.dr=!x.t.op&&(x.last||x.pos>0||x.rank)?++c:null})}// 四角の順位は図の並び順（学生連合は数えない）
  const two=order.some(x=>x.fin||x.wait);const eB=m.DP.filter(p=>m.km(p)<lo-1e-6).pop(),eA=m.DP.find(p=>m.km(p)>hi+1e-6);const ex=eB||eA?22:0;const LH=two?38:28,top=20,H=top+Math.max(1,lanes.length)*LH+4+ex;el.style.height=H+'px';requestAnimationFrame(()=>{try{fitLive()}catch(e){}});
  let mk=`<div class="road" style="top:${top-4}px;height:${H-top-6-ex}px"></div>`,lastX=-1e9;
- {const ld=order[0],tl=order[order.length-1];if(eB)mk+=`<div class="edge l">◀ 前の地点 <b>${esc(eB.name)}</b>（最後尾から${Math.max(0,tl.pos-m.km(eB)).toFixed(1)}km後ろ）</div>`;if(eA)mk+=`<div class="edge r">次の地点 <b>${esc(eA.name)}</b>（先頭からあと${Math.max(0,m.km(eA)-ld.pos).toFixed(1)}km） ▶</div>`}
+ {if(eB)mk+=`<div class="edge l">◀ 前の地点 <b>${esc(eB.name)}</b></div>`;if(eA)mk+=`<div class="edge r">次の地点 <b>${esc(eA.name)}</b> ▶</div>`}
  m.DP.forEach(p=>{const k=m.km(p);if(k<lo||k>hi)return;const x=X(k),big=p.kind!=='mid';const show=(big||!ui.trackAll)&&x-lastX>70;if(show)lastX=x;
   mk+=`<div class="mk${big?' big':''}" style="left:${x}px">${show?`<span>${esc(big?LEGS[p.leg-1].sh:p.name)}</span>`:''}</div>`});
  if(lo<=0.001)mk+=`<div class="mk big" style="left:${X(0)}px"><span>${esc(RC.startName[m.day-1]||'スタート')}</span></div>`;
