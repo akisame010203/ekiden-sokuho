@@ -707,6 +707,34 @@ function hakonePdf(pages){
    runners.push(r)}
   if(runners.length)teams.push({no:teams.length+1,name,avg10:avg,runners})}
  return teams.length?teams:null}
+// 全日本大学駅伝の「チームエントリー選手一覧」PDF（1ページに5校×2段・選手名と学年だけ）
+function zenPdf(pages){
+ const fix=s=>s.replace(/[\u2E80-\u2FDF\uF900-\uFAFF]/g,c=>c.normalize('NFKC'));
+ const HEAD=/^([0-9０-９]{1,2})\s*(\S+?(?:大学|大學|選抜|チーム))\s*(?:[（(][^）)]*[）)])?$/;
+ const teams=[];
+ for(const pg of pages){
+  const it=pg.items.map(i=>({s:fix(String(i.s||'')).trim(),x:i.x,y:i.y,w:i.w||0})).filter(i=>i.s);
+  const heads=[];for(const i of it){const mm=i.s.replace(/\s+/g,'').match(HEAD);if(mm)heads.push({no:+mm[1].normalize('NFKC'),name:mm[2],x:i.x,y:i.y})}
+  if(!heads.length)continue;
+  const nh=it.filter(i=>i.s==='選手名'),gh=it.filter(i=>i.s==='学年');if(!nh.length||!gh.length)continue;
+  // 見出しの段（y）ごとに、ブロック（選手名・学年の列）を左から並べる
+  const blocks=[];
+  for(const h of heads){const n=nh.filter(a=>a.y<h.y&&h.y-a.y<30).sort((a,b)=>Math.abs(a.x-h.x)-Math.abs(b.x-h.x))[0];if(!n)continue;const g=gh.filter(a=>Math.abs(a.y-n.y)<3&&a.x>n.x).sort((a,b)=>a.x-b.x)[0];if(!g)continue;blocks.push({h,ny:n.y,gx:g.x,runners:[]})}
+  if(!blocks.length)continue;
+  const rowsY=[...new Set(blocks.map(b=>Math.round(b.h.y)))].sort((a,b)=>b-a);
+  for(const b of blocks){const same=blocks.filter(o=>Math.abs(o.h.y-b.h.y)<3).sort((p,q)=>p.gx-q.gx);const k=same.indexOf(b);
+   b.lo=k?same[k-1].gx+28:-1e9;b.hi=b.gx+28;const ry=rowsY.find(y=>y<b.h.y-3);b.bot=ry==null?-1e9:ry+3}
+  for(const b of blocks){
+   const cs=it.filter(i=>i.y<b.ny-3&&i.y>b.bot&&i.x>=b.lo&&i.x<b.hi&&!HEAD.test(i.s.replace(/\s+/g,''))&&i.s!=='選手名'&&i.s!=='学年');
+   const lines=[];cs.sort((a,c)=>c.y-a.y||a.x-c.x).forEach(i=>{const L=lines[lines.length-1];if(L&&Math.abs(L.y-i.y)<3)L.a.push(i);else lines.push({y:i.y,a:[i]})});
+   for(const L of lines){L.a.sort((p,q)=>p.x-q.x);let n='',p=null,g='';
+    for(const i of L.a){const t=i.s.normalize('NFKC');if(Math.abs(i.x-b.gx)<14&&/^(M|D)?\d年?$/i.test(t.replace(/\s/g,''))){g=t.replace(/[\s年]/g,'').toUpperCase();continue}
+     if(p)n+=(i.x-(p.x+p.w)>2.5?' ':'');n+=i.s;p=i}
+    n=n.normalize('NFKC').trim().replace(/\s+/g,'\u3000');if(!n||/^※/.test(n))continue;
+    b.runners.push({n,k:'',g:/^\d$/.test(g)?+g:g,pb5:'',pb10:'',pbh:''})}
+   if(b.runners.length)teams.push({no:b.h.no,name:b.h.name,avg10:'',runners:b.runners})}}
+ if(teams.length<2)return null;
+ teams.sort((a,b)=>a.no-b.no);return teams.map((t,i)=>({...t,no:i+1}))}
 // 予備：箱根公式エントリー表から取り出した文字（行ごと）だけで読む。位置情報を使わない
 function hakoneText(txt){
  const lines=String(txt||'').replace(/[\u2E80-\u2FDF\uF900-\uFAFF]/g,c=>c.normalize('NFKC')).split(/\r?\n/);const teams=[];let cur=null;
@@ -733,8 +761,8 @@ async function handlePdf(file){if(!file)return;if(!/pdf$/i.test(file.type)&&!/\.
  try{await loadPdfJs();entSay('PDFを開いています…');let pdf;try{pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise}catch(e){throw new Error('PDFを開けませんでした：'+(e&&e.message||e))}const pages=[],texts=[];
   for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();pages.push({items:tc.items.map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width}))});texts.push(pdfLines(tc.items));entSay(`PDFを読み込み中…（${p}/${pdf.numPages}ページ）`)}
   ENT_TXT=texts.join('\n');ENT_BUSY=false;
-  const hk=hakonePdf(pages)||hakoneText(ENT_TXT);
-  if(hk){PEND=fixNames(hk);ENT_MSG=`エントリー表のPDF（${pages.length}ページ）から読み取りました。下の結果を確かめてください。`}
+  const hk0=hakonePdf(pages),zn=hk0?null:zenPdf(pages),hk=hk0||zn||hakoneText(ENT_TXT);
+  if(hk){PEND=fixNames(hk);ENT_MSG=(zn?`全日本大学駅伝のチームエントリー選手一覧（${pages.length}ページ）から読み取りました。この表には自己ベストの記録がないため、記録は空欄です。`+(RACE!=='zennihon'?'【注意】いまの大会は'+RC.name+'です。全日本大学駅伝のエントリーにするときは、上の「大会」を全日本大学駅伝に切り替えてから読み込み直してください。':''):`エントリー表のPDF（${pages.length}ページ）から読み取りました。`)+'下の結果を確かめてください。'}
   else if(ENT_TXT.replace(/\s/g,'').length<40)ENT_MSG='このPDFからは文字を取り出せませんでした（画像のPDFのようです）。';
   else{const r=parseEntry(ENT_TXT);const w=hakonePdf.why||{};const dg=`（診断：${w.pages}ページ・文字${w.chars}・見出し${w.head}・列${w.cols}・大学名${w.name}）`;if(r.ok){PEND=fixNames(r.teams);ENT_MSG=`PDF（${pages.length}ページ）の文字から読み取りました。表の形式が違うため崩れていることがあります。下の結果を確かめてください。`+dg}else ENT_MSG=r.err+dg}
  }catch(e){ENT_BUSY=false;ENT_MSG='読み込めませんでした：'+(e&&e.message||e);console.error(e)}
@@ -751,7 +779,7 @@ function yearCard(){const sy=seasonYear();const ys=[];for(let y=Math.min(BASEY,Y
  <p class="muted">大会と年ごとに、エントリー・オーダー・通過記録（本番と練習）を別々に保存します。切り替えると画面を読み込み直します。ほかの大会や前の年の記録は消えません。</p>
  ${src}
  <details id="entdrop"${ENTRY_MISSING||PEND||ENT_MSG||ENT_TXT?' open':''}><summary>${YEAR}年のエントリーを読み込む</summary>
- <p class="muted">チームエントリー表の文字をそのまま貼り付けてください。大学名だけの行で大学が切り替わり、選手の行から「氏名・学年・5000m・10000m・ハーフの記録」を読み取ります。<br>箱根駅伝公式サイトのチームエントリー表PDFはそのまま読み取れます。ほかのPDFは中の文字を取り出して読み取ります。文字の形式で貼り付けるときの例）<br>青山学院大学<br>駅伝 太郎　4年　13:45.00　28:30.00　1:02:30<br>主将の行に「主将」か「◎」があれば主将として扱います。区切りは空白・タブ・カンマのどれでも構いません。<br>出場校数は貼り付けた大学の数になります。選手がまだ分からないときは、大学名だけを1行ずつ貼り付ければ出場校だけ先に登録できます（あとで選手入りのエントリーを読み込み直せます）。</p>
+ <p class="muted">チームエントリー表の文字をそのまま貼り付けてください。大学名だけの行で大学が切り替わり、選手の行から「氏名・学年・5000m・10000m・ハーフの記録」を読み取ります。<br>箱根駅伝公式サイトのチームエントリー表PDFと、全日本大学駅伝のチームエントリー選手一覧PDFはそのまま読み取れます（全日本の表は選手名と学年だけです）。ほかのPDFは中の文字を取り出して読み取ります。文字の形式で貼り付けるときの例）<br>青山学院大学<br>駅伝 太郎　4年　13:45.00　28:30.00　1:02:30<br>主将の行に「主将」か「◎」があれば主将として扱います。区切りは空白・タブ・カンマのどれでも構いません。<br>出場校数は貼り付けた大学の数になります。選手がまだ分からないときは、大学名だけを1行ずつ貼り付ければ出場校だけ先に登録できます（あとで選手入りのエントリーを読み込み直せます）。</p>
  <div class="bar"><label class="btn pri" for="entpdf">PDFを選ぶ</label><input type="file" id="entpdf" data-act="entpdf" accept="application/pdf,.pdf" class="sr"><span class="muted">チームエントリー表のPDFを選ぶか、ここにドロップしてください。文字を下に貼り付けても読み込めます。</span></div>
  <textarea id="entimp" placeholder="ここにエントリーを貼り付け（PDFを選ぶと、取り出した文字がここに入ります）">${esc(ENT_TXT)}</textarea>
  <div class="bar" style="margin-top:8px"><button class="btn" data-act="entry-imp"${ENT_BUSY?' disabled':''}>貼り付けた文字を読み取る</button>${own?`<button class="btn" data-act="entry-clear">読み込んだエントリーを消す</button>`:''}<span class="muted" id="entmsg" aria-live="polite">${esc(ENT_MSG)}</span></div>
